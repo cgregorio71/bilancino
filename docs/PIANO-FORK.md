@@ -8,9 +8,13 @@ questa scelta è in `/home/sas/claudecode/riferimenti-contacalorie/ANALISI.md`.
 
 - **Repo**: clone completo in `/home/sas/claudecode/contacalorie`.
   - Remote `upstream` = https://github.com/simonoppowa/OpenNutriTracker.
-  - Remote `origin` = https://github.com/cgregorio71/bilancino: fork pubblico creato il
-    13/12/2026, Issues attive. Lì c'è solo `main` di upstream (5048a9b5): le modifiche del fork
-    sono ancora tutte locali, senza commit.
+  - Remote `origin` = git@github.com:cgregorio71/bilancino.git: fork pubblico creato il
+    13/12/2026, Issues attive.
+    - Rami: `bilancino` = il lavoro del fork, ramo principale su GitHub. `main` = copia di
+      upstream, da aggiornare con «Sync fork» e poi da unire in `bilancino`.
+    - Accesso: chiave SSH dedicata `/home/sas/.ssh/bilancino-deploy`, registrata come deploy key
+      con scrittura. Il repo la usa tramite `core.sshCommand` nella config locale.
+    - Autore dei commit: email personale nella config locale del repo, non quella di lavoro.
   - Ramo `main` al commit `5048a9b5` (release 2.7.0).
   - Lo sviluppo upstream avviene su `develop`; `main` riceve solo le release.
 - **Backend upstream (GPL-3.0)**: https://github.com/simonoppowa/OpenNutriTracker-Backend.
