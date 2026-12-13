@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilancino — idea 8, giro 2</title>
+<style>
+  @font-face { font-family: 'Nunito'; src: url('../../fonts/Nunito.ttf'); font-weight: 200 1000; }
+  :root { --p1:#C65D3B; --p2:#5F7F2F; --ink:#3A2A1E; --bg:#FBF3E6; --muted:#6b6358; --line:#e7e0d4; }
+  * { box-sizing:border-box; margin:0; }
+  body { font:14px/1.45 'Nunito','Segoe UI',sans-serif; background:#f4f1ea; color:#1f1a14; padding:22px; }
+  h1 { font-size:21px; font-weight:800; margin-bottom:4px; }
+  h3 { font-size:16px; font-weight:800; margin:26px 0 6px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:16px; max-width:900px; }
+  .row { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; width:236px;
+          box-shadow:0 8px 18px rgba(58,42,30,.06); }
+  .card h2 { font-size:13.5px; font-weight:800; margin-bottom:1px; }
+  .card .note { color:var(--muted); font-size:11px; min-height:34px; margin-bottom:8px; }
+  .stage { display:flex; align-items:flex-end; justify-content:center; gap:10px; padding:4px 0; }
+  .dark { --ink:#EFE4D0; --bg:#2a3120; background:#1d2216; border-radius:10px; padding:8px 0; margin-top:6px; }
+  .appicon { width:84px; height:84px; border-radius:22px; display:flex; align-items:center; justify-content:center;
+             background:var(--tile, var(--bg)); box-shadow:0 6px 14px rgba(58,42,30,.18); }
+  .s44, .s24 { background:var(--tile, var(--bg)); display:flex; align-items:center; justify-content:center; border:1px solid rgba(58,42,30,.12); }
+  .s44 { width:44px; height:44px; border-radius:50%; }
+  .s24 { width:24px; height:24px; border-radius:6px; }
+  .dark .appicon { box-shadow:none; }
+  .lbl { text-align:center; color:#a59c8e; font-size:9px; margin-top:2px; }
+  svg.sym { overflow:visible; }
+  /* sfondi alternativi */
+  .su-terracotta { --tile:#C65D3B; --p1:#FBF3E6; --p2:#FBF3E6; --ink:#3A2A1E; }
+  .su-oliva      { --tile:#5F7F2F; --p1:#C65D3B; --p2:#FBF3E6; --ink:#FBF3E6; }
+  .su-scuro      { --tile:#2a3120; --ink:#EFE4D0; }
+  .mono          { --tile:#55603f; --p1:#fff; --p2:#fff; --ink:#fff; --bg:#55603f; }
+  /* palette */
+  .pomodoro  { --p1:#D6452F; --p2:#2F7D4A; --ink:#2B2320; --bg:#FFF6EF; }
+  .limone    { --p1:#E9B724; --p2:#1F4E79; --ink:#17324D; --bg:#FFFBEA; }
+  .melanzana { --p1:#F08A5D; --p2:#5B3A6E; --ink:#2E1F38; --bg:#FFF4EC; }
+  .pal { display:flex; gap:6px; margin:2px 0 8px; }
+  .sw { width:18px; height:18px; border-radius:5px; border:1px solid rgba(0,0,0,.08); }
+  /* icona adattiva Android */
+  .adapt { display:flex; gap:22px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; flex-wrap:wrap; }
+  .canvas { position:relative; width:216px; height:216px; background:var(--bg); border:1px dashed #c9bfae; }
+  .canvas .safe { position:absolute; left:42px; top:42px; width:132px; height:132px; border-radius:50%; border:1.5px dashed #C65D3B; }
+  .canvas .vis { position:absolute; left:36px; top:36px; width:144px; height:144px; border:1px dotted #9a8f7f; }
+  .canvas svg { position:absolute; left:46px; top:46px; }
+  .mask { width:96px; height:96px; background:var(--bg); display:flex; align-items:center; justify-content:center; overflow:hidden;
+          box-shadow:0 4px 10px rgba(58,42,30,.15); }
+  .m-cerchio { border-radius:50%; } .m-squircle { border-radius:38%; } .m-quadrato { border-radius:18%; }
+  .m-goccia { border-radius:50% 50% 50% 14%; }
+  /* scritta e avvio */
+  .word { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 22px; }
+  .word b { font-family:'Nunito'; font-weight:900; font-size:38px; letter-spacing:-.6px; color:var(--ink); }
+  .word.stack { flex-direction:column; gap:4px; padding:16px 30px; }
+  .word.stack b { font-size:28px; }
+  .word.sudark { background:#1d2216; --ink:#EFE4D0; }
+  .phone { width:190px; height:380px; border-radius:30px; background:var(--bg); border:8px solid #1f1a14;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+  .phone b { font-family:'Nunito'; font-weight:900; font-size:24px; color:var(--ink); letter-spacing:-.4px; }
+  .phone.scuro { --bg:#1d2216; --ink:#EFE4D0; }
+</style>
+</head>
+<body>
+
+<h1>Bilancino — idea 8, giro 2</h1>
+<p class="sub">Hai scelto la bilancia «da droghiere». Qui 8 rifiniture della stessa idea (A è quella del giro 1, ripulita e centrata),
+poi sfondi, palette, come la ritaglia Android e il nome. Scegli una lettera (e se vuoi uno sfondo/palette): al giro 3 faccio i file
+definitivi dell'icona.</p>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <!-- A — originale ripulita -->
+  <symbol id="A" viewBox="0 0 100 100">
+    <path d="M9 19 h32 a16 15 0 0 1 -32 0 z" style="fill:var(--p1)"/>
+    <path d="M59 19 h32 a16 15 0 0 1 -32 0 z" style="fill:var(--p2)"/>
+    <rect x="22" y="33" width="6" height="8" style="fill:var(--ink)"/>
+    <rect x="72" y="33" width="6" height="8" style="fill:var(--ink)"/>
+    <rect x="10" y="40" width="80" height="9" rx="4.5" style="fill:var(--ink)"/>
+    <path d="M50 47 L 64 80 L 36 80 Z" style="fill:var(--ink)"/>
+    <rect x="28" y="78" width="44" height="7" rx="3.5" style="fill:var(--ink)"/>
+  </symbol>
+  <!-- B — arrotondata -->
+  <symbol id="B" viewBox="0 0 100 100">
+    <path d="M11 21 h28 a14 13 0 0 1 -28 0 z" style="fill:var(--p1);stroke:var(--p1)" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M61 21 h28 a14 13 0 0 1 -28 0 z" style="fill:var(--p2);stroke:var(--p2)" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="21.5" y="34" width="7" height="8" rx="2" style="fill:var(--ink)"/>
+    <rect x="71.5" y="34" width="7" height="8" rx="2" style="fill:var(--ink)"/>
+    <rect x="10" y="40" width="80" height="11" rx="5.5" style="fill:var(--ink)"/>
+    <path d="M50 50 L 61 77 L 39 77 Z" style="fill:var(--ink);stroke:var(--ink)" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="27" y="79" width="46" height="8" rx="4" style="fill:var(--ink)"/>
+  </symbol>
+  <!-- C — piatti profondi (ciotole) -->
+  <symbol id="C" viewBox="0 0 100 100">
+    <path d="M7 16 h36 a18 18 0 0 1 -36 0 z" style="fill:var(--p1)"/>
+    <path d="M57 16 h36 a18 18 0 0 1 -36 0 z" style="fill:var(--p2)"/>
+    <rect x="22" y="33" width="6" height="8" style="fill:var(--ink)"/>
+    <rect x="72" y="33" width="6" height="8" style="fill:var(--ink)"/>
+    <rect x="10" y="40" width="80" height="9" rx="4.5" style="fill:var(--ink)"/>
+    <path d="M50 47 L 64 80 L 36 80 Z" style="fill:var(--ink)"/>
+    <rect x="28" y="78" width="44" height="7" rx="3.5" style="fill:var(--ink)"/>
+  </symbol>
+  <!-- D — con il cibo nei piatti -->
+  <symbol id="D" viewBox="0 0 100 100">
+    <circle cx="25" cy="16" r="9" style="fill:var(--p1)"/>
+    <path d="M25 8 l-3 -3 M25 8 l3 -3 M25 8 v-4" style="stroke:var(--p2)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M66 21 C 66 10 76 4 86 4 C 86 14 78 21 66 21 Z" style="fill:var(--p2)"/>
+    <path d="M9 21 h32 a16 13 0 0 1 -32 0 z" style="fill:var(--ink)"/>
+    <path d="M59 21 h32 a16 13 0 0 1 -32 0 z" style="fill:var(--ink)"/>
+    <rect x="22" y="33" width="6" height="8" style="fill:var(--ink)"/>
+    <rect x="72" y="33" width="6" height="8" style="fill:var(--ink)"/>
+    <rect x="10" y="40" width="80" height="9" rx="4.5" style="fill:var(--ink)"/>
+    <path d="M50 47 L 64 80 L 36 80 Z" style="fill:var(--ink)"/>
+    <rect x="28" y="78" width="44" height="7" rx="3.5" style="fill:var(--ink)"/>
+  </symbol>
+  <!-- E — perno da orafo -->
+  <symbol id="E" viewBox="0 0 100 100">
+    <path d="M9 19 h32 a16 15 0 0 1 -32 0 z" style="fill:var(--p1)"/>
+    <path d="M59 19 h32 a16 15 0 0 1 -32 0 z" style="fill:var(--p2)"/>
+    <rect x="22" y="33" width="6" height="9" style="fill:var(--ink)"/>
+    <rect x="72" y="33" width="6" height="9" style="fill:var(--ink)"/>
+    <rect x="10" y="41" width="80" height="6" rx="3" style="fill:var(--ink)"/>
+    <rect x="46" y="44" width="8" height="34" rx="2" style="fill:var(--ink)"/>
+    <circle cx="50" cy="44" r="8" style="fill:var(--ink)"/>
+    <circle cx="50" cy="44" r="3.2" style="fill:var(--p1)"/>
+    <path d="M30 86 C 32 78 40 76 50 76 C 60 76 68 78 70 86 Z" style="fill:var(--ink)"/>
+  </symbol>
+  <!-- F — tutta a colori (struttura oliva) -->
+  <symbol id="F" viewBox="0 0 100 100">
+    <path d="M9 19 h32 a16 15 0 0 1 -32 0 z" style="fill:var(--p1)"/>
+    <path d="M59 19 h32 a16 15 0 0 1 -32 0 z" style="fill:var(--p1)"/>
+    <rect x="22" y="33" width="6" height="8" style="fill:var(--p2)"/>
+    <rect x="72" y="33" width="6" height="8" style="fill:var(--p2)"/>
+    <rect x="10" y="40" width="80" height="9" rx="4.5" style="fill:var(--p2)"/>
+    <path d="M50 47 L 64 80 L 36 80 Z" style="fill:var(--p2)"/>
+    <rect x="28" y="78" width="44" height="7" rx="3.5" style="fill:var(--p2)"/>
+  </symbol>
+  <!-- G — a linea -->
+  <symbol id="G" viewBox="0 0 100 100">
+    <path d="M11 20 h28 a14 13 0 0 1 -28 0 z" style="stroke:var(--p1)" stroke-width="5.5" stroke-linejoin="round" fill="none"/>
+    <path d="M61 20 h28 a14 13 0 0 1 -28 0 z" style="stroke:var(--p2)" stroke-width="5.5" stroke-linejoin="round" fill="none"/>
+    <path d="M25 34 v8 M75 34 v8" style="stroke:var(--ink)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M13 44 H87" style="stroke:var(--ink)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M50 50 L 60 77 L 40 77 Z" style="stroke:var(--ink)" stroke-width="5.5" stroke-linejoin="round" fill="none"/>
+    <path d="M31 84 H69" style="stroke:var(--ink)" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
+
+<div class="row" id="varianti"></div>
+
+<h3>A su sfondi diversi</h3>
+<p class="sub">Lo sfondo dell'icona è un colore pieno (strato «background» dell'icona adattiva Android).</p>
+<div class="row" id="sfondi"></div>
+
+<h3>A nelle palette</h3>
+<div class="row" id="palette"></div>
+
+<h3>Come la ritaglia Android (icona adattiva)</h3>
+<p class="sub">Tela 108 dp: il launcher ne mostra solo il centro (riquadro puntinato, 72 dp) e lo ritaglia con la sua forma.
+Il disegno deve stare dentro il cerchio tratteggiato (zona sicura, 66 dp).</p>
+<div class="adapt">
+  <div class="canvas"><div class="vis"></div><div class="safe"></div><svg class="sym" width="124" height="124"><use href="#A"/></svg></div>
+  <div><div class="mask m-cerchio"><svg class="sym" width="62" height="62"><use href="#A"/></svg></div><div class="lbl">cerchio</div></div>
+  <div><div class="mask m-squircle"><svg class="sym" width="62" height="62"><use href="#A"/></svg></div><div class="lbl">squircle</div></div>
+  <div><div class="mask m-quadrato"><svg class="sym" width="62" height="62"><use href="#A"/></svg></div><div class="lbl">quadrato</div></div>
+  <div><div class="mask m-goccia"><svg class="sym" width="62" height="62"><use href="#A"/></svg></div><div class="lbl">goccia</div></div>
+  <div class="mono"><div class="mask m-cerchio" style="background:#55603f"><svg class="sym" width="62" height="62"><use href="#A"/></svg></div><div class="lbl">a tema (mono)</div></div>
+</div>
+
+<h3>Il nome e la schermata di avvio</h3>
+<div class="row">
+  <div class="word"><svg class="sym" width="56" height="56"><use href="#A"/></svg><b>Bilancino</b></div>
+  <div class="word sudark"><svg class="sym" width="56" height="56"><use href="#A"/></svg><b>Bilancino</b></div>
+  <div class="word stack"><svg class="sym" width="70" height="70"><use href="#A"/></svg><b>bilancino</b></div>
+  <div class="phone"><svg class="sym" width="96" height="96"><use href="#A"/></svg><b>Bilancino</b></div>
+  <div class="phone scuro"><svg class="sym" width="96" height="96"><use href="#A"/></svg><b>Bilancino</b></div>
+</div>
+
+<script>
+  const varianti = [
+    ['A','','A — Originale ripulita','Quella del giro 1, centrata e con le proporzioni sistemate.'],
+    ['B','','B — Arrotondata','Angoli morbidi ovunque, braccio più spesso: più amichevole.'],
+    ['C','','C — Piatti profondi','I piatti diventano ciotole: più «cibo», un po\' più pesante.'],
+    ['D','','D — Con il cibo','Un pomodoro e una foglia nei piatti: racconta di cosa si parla.'],
+    ['E','','E — Perno da orafo','Braccio sottile su un perno tondo: il «bilancino» di precisione.'],
+    ['F','','F — Tutta a colori','Struttura oliva, piatti terracotta: niente marrone, più vivace.'],
+    ['G','','G — A linea','Solo contorni: moderna e leggera, ma più debole a 24 px.'],
+    ['A','su-terracotta','H — A su terracotta','La stessa A in negativo su sfondo pieno: si nota di più tra le icone.'],
+  ];
+  const tile = (id) => `
+    <div class="stage">
+      <div><div class="appicon"><svg class="sym" width="62" height="62"><use href="#${id}"/></svg></div><div class="lbl">84</div></div>
+      <div><div class="s44"><svg class="sym" width="30" height="30"><use href="#${id}"/></svg></div><div class="lbl">44</div></div>
+      <div><div class="s24"><svg class="sym" width="19" height="19"><use href="#${id}"/></svg></div><div class="lbl">24</div></div>
+    </div>`;
+  document.getElementById('varianti').innerHTML = varianti.map(([id,cls,t,n]) =>
+    `<div class="card ${cls}"><h2>${t}</h2><p class="note">${n}</p>${tile(id)}${cls ? '' : `<div class="dark">${tile(id)}</div>`}</div>`).join('');
+  const sfondi = [['','Crema'],['su-terracotta','Terracotta'],['su-oliva','Oliva'],['su-scuro','Scuro']];
+  document.getElementById('sfondi').innerHTML = sfondi.map(([cls,t]) =>
+    `<div class="card ${cls}"><h2>${t}</h2>${tile('A')}</div>`).join('');
+  const palette = [
+    ['','Oliva &amp; terracotta',['#C65D3B','#5F7F2F','#3A2A1E','#FBF3E6']],
+    ['pomodoro','Pomodoro &amp; basilico',['#D6452F','#2F7D4A','#2B2320','#FFF6EF']],
+    ['limone','Limone &amp; mare',['#E9B724','#1F4E79','#17324D','#FFFBEA']],
+    ['melanzana','Melanzana &amp; pesca',['#F08A5D','#5B3A6E','#2E1F38','#FFF4EC']],
+  ];
+  document.getElementById('palette').innerHTML = palette.map(([cls,t,sw]) =>
+    `<div class="card ${cls}"><h2>${t}</h2><div class="pal">${sw.map(c=>`<span class="sw" style="background:${c}"></span>`).join('')}</div>${tile('A')}</div>`).join('');
+</script>
+</body>
+</html>

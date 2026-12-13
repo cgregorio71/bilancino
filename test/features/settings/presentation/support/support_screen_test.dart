@@ -167,10 +167,10 @@ void main() {
       await tapRow(tester, 'support-way-code');
 
       expect(opened, [
-        'https://github.com/simonoppowa/OpenNutriTracker',
+        'https://github.com/cgregorio71/bilancino',
         'https://hosted.weblate.org/engage/opennutritracker/',
-        'https://github.com/simonoppowa/OpenNutriTracker/issues/new/choose',
-        'https://github.com/simonoppowa/OpenNutriTracker/blob/main/CONTRIBUTING.md',
+        'https://github.com/cgregorio71/bilancino/issues/new/choose',
+        'https://github.com/cgregorio71/bilancino/blob/main/CONTRIBUTING.md',
       ]);
     });
 
@@ -181,7 +181,7 @@ void main() {
       await tapRow(tester, 'support-way-rate');
 
       expect(opened, [
-        'https://play.google.com/store/apps/details?id=com.opennutritracker.ont.opennutritracker',
+        'https://play.google.com/store/apps/details?id=com.cdle.bilancino',
       ]);
       debugDefaultTargetPlatformOverride = null;
     });

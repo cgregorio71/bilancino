@@ -148,7 +148,11 @@ Future<void> _bootstrapApp() async {
 
   // If the user has accepted anonymous data collection, run the app with
   // sentry enabled, else run without it
-  if (kReleaseMode && hasAcceptedAnonymousData) {
+  // Fork Bilancino: Sentry solo se nel .env c'è un DSN vero; con il
+  // segnaposto di .env.example l'app parte senza segnalazione crash.
+  if (kReleaseMode &&
+      hasAcceptedAnonymousData &&
+      Env.sentryDns.startsWith('https://')) {
     log.info('Starting App with Sentry enabled ...');
     _runAppWithSentryReporting(
       isUserInitialized,

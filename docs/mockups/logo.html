@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilancino — proposte di logo (giro 1)</title>
+<style>
+  @font-face { font-family: 'Nunito'; src: url('../../fonts/Nunito.ttf'); font-weight: 200 1000; }
+  :root {
+    /* palette di default: oliva & terracotta */
+    --p1:#C65D3B; --p2:#5F7F2F; --p3:#8DAA4B; --ink:#3A2A1E; --bg:#FBF3E6; --olivanera:#4A3355;
+    --muted:#6b6358; --line:#e7e0d4;
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { font:14px/1.45 'Nunito','Segoe UI',sans-serif; background:#f4f1ea; color:#1f1a14; padding:22px; }
+  h1 { font-size:21px; font-weight:800; margin-bottom:4px; }
+  h3 { font-size:16px; font-weight:800; margin:26px 0 6px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:18px; max-width:880px; }
+  .row { display:flex; gap:16px; flex-wrap:wrap; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; width:236px;
+          box-shadow:0 8px 18px rgba(58,42,30,.06); }
+  .card h2 { font-size:13.5px; font-weight:800; margin-bottom:1px; }
+  .card .note { color:var(--muted); font-size:11px; min-height:34px; margin-bottom:8px; }
+  .stage { display:flex; align-items:flex-end; justify-content:center; gap:10px; padding:4px 0; }
+  .stage.dark { background:#1d2216; border-radius:10px; padding:8px 0; margin-top:6px; }
+  .appicon { width:84px; height:84px; border-radius:22px; display:flex; align-items:center; justify-content:center;
+             background:var(--bg); box-shadow:0 6px 14px rgba(58,42,30,.18); }
+  .dark { --ink:#EFE4D0; --bg:#2a3120; }   /* tema scuro: l'inchiostro diventa crema */
+  .dark .appicon { background:#2a3120; box-shadow:none; }
+  .s44, .s24 { background:var(--bg); display:flex; align-items:center; justify-content:center; border:1px solid #eadfcc; }
+  .s44 { width:44px; height:44px; border-radius:50%; }      /* maschera tonda, come molti launcher Android */
+  .s24 { width:24px; height:24px; border-radius:6px; }
+  .dark .s44, .dark .s24 { background:#2a3120; border-color:#3a4330; }
+  .lbl { text-align:center; color:#a59c8e; font-size:9px; margin-top:2px; }
+  .mono { --p1:#fff; --p2:#fff; --p3:#fff; --ink:#fff; --bg:#2a3120; --olivanera:#fff; }
+  .mono .appicon { background:#55603f; }
+  svg.sym { overflow:visible; }
+  .pal { display:flex; gap:6px; align-items:center; font-size:11px; color:var(--muted); margin:2px 0 8px; }
+  .sw { width:18px; height:18px; border-radius:5px; border:1px solid rgba(0,0,0,.08); }
+  .word { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 22px; }
+  .word b { font-family:'Nunito'; font-weight:900; font-size:40px; letter-spacing:-.5px; color:var(--ink); }
+  .word b span { color:var(--p1); }
+  /* palette alternative */
+  .pomodoro { --p1:#D6452F; --p2:#2F7D4A; --p3:#5BAE6A; --ink:#2B2320; --bg:#FFF6EF; --olivanera:#7A1F14; }
+  .limone   { --p1:#E9B724; --p2:#1F4E79; --p3:#7FB2D9; --ink:#17324D; --bg:#FFFBEA; --olivanera:#17324D; }
+  .melanzana{ --p1:#F08A5D; --p2:#5B3A6E; --p3:#9C7BB3; --ink:#2E1F38; --bg:#FFF4EC; --olivanera:#5B3A6E; }
+</style>
+</head>
+<body>
+
+<h1>Bilancino — proposte di logo, giro 1</h1>
+<p class="sub">8 idee, tutte lontane dal logo di OpenNutriTracker (anelli verdi + cucchiaio). Ogni idea a tre dimensioni:
+icona app (84), launcher con maschera tonda (44), notifica/barra (24); sotto, la stessa su sfondo scuro.
+Palette di partenza «oliva &amp; terracotta» (mediterranea); in fondo le palette alternative.
+Scegli 1–2 idee: al giro 2 le rifiniamo (proporzioni, versione monocromatica, icona adattiva Android).</p>
+
+<!-- ===== SIMBOLI (viewBox 100×100, contenuto dentro la zona sicura) ===== -->
+<svg width="0" height="0" style="position:absolute"><defs>
+
+  <!-- 1. Bilancia classica -->
+  <symbol id="c1" viewBox="0 0 100 100">
+    <rect x="47.5" y="28" width="5" height="54" rx="2" style="fill:var(--ink)"/>
+    <rect x="33" y="80" width="34" height="8" rx="4" style="fill:var(--ink)"/>
+    <rect x="15" y="29" width="70" height="5.5" rx="2.75" style="fill:var(--ink)"/>
+    <circle cx="50" cy="24" r="6" style="fill:var(--p1)"/>
+    <path d="M21 33 L12 58 M21 33 L30 58 M79 33 L70 58 M79 33 L88 58" style="stroke:var(--ink)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M8 58 h26 a13 10 0 0 1 -26 0 z" style="fill:var(--p1)"/>
+    <path d="M66 58 h26 a13 10 0 0 1 -26 0 z" style="fill:var(--p2)"/>
+  </symbol>
+
+  <!-- 2. Bilancia con mela e foglia -->
+  <symbol id="c2" viewBox="0 0 100 100">
+    <rect x="47.5" y="30" width="5" height="52" rx="2" style="fill:var(--ink)"/>
+    <rect x="33" y="80" width="34" height="8" rx="4" style="fill:var(--ink)"/>
+    <rect x="15" y="31" width="70" height="5" rx="2.5" style="fill:var(--ink)"/>
+    <path d="M21 35 L12 62 M21 35 L30 62 M79 35 L70 62 M79 35 L88 62" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M8 62 h26 a13 9 0 0 1 -26 0 z" style="fill:var(--ink)"/>
+    <path d="M66 62 h26 a13 9 0 0 1 -26 0 z" style="fill:var(--ink)"/>
+    <!-- mela sul piatto sinistro -->
+    <path d="M21 50 C 17 46 9 47 9 54 C 9 59 14 62 21 62 C 28 62 33 59 33 54 C 33 47 25 46 21 50 Z" style="fill:var(--p1)"/>
+    <path d="M21 50 C 21 46 23 44 25 43" style="stroke:var(--ink)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <!-- foglia sul piatto destro -->
+    <path d="M68 61 C 70 49 82 45 92 46 C 90 56 80 62 68 61 Z" style="fill:var(--p2)"/>
+    <path d="M70 60 C 76 55 83 51 89 48" style="stroke:var(--bg)" stroke-width="1.4" fill="none"/>
+    <circle cx="50" cy="25" r="5.5" style="fill:var(--p1)"/>
+  </symbol>
+
+  <!-- 3. Mela in equilibrio -->
+  <symbol id="c3" viewBox="0 0 100 100">
+    <path d="M50 31 C 44 24 24 23 22 45 C 20 63 35 77 50 75 C 65 77 80 63 78 45 C 76 23 56 24 50 31 Z" style="fill:var(--p1)"/>
+    <path d="M36 40 C 32 44 31 50 33 56" style="stroke:var(--bg)" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M50 31 C 50 24 52 18 56 14" style="stroke:var(--ink)" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+    <path d="M54 21 C 59 11 72 10 76 14 C 70 22 61 24 54 21 Z" style="fill:var(--p2)"/>
+    <path d="M50 76 L 61 89 L 39 89 Z" style="fill:var(--ink)"/>
+    <rect x="28" y="87.5" width="44" height="4.5" rx="2.25" style="fill:var(--ink)"/>
+  </symbol>
+
+  <!-- 4. Bilancia da cucina con indicatore -->
+  <symbol id="c4" viewBox="0 0 100 100">
+    <circle cx="50" cy="29" r="12" style="fill:var(--p1)"/>
+    <path d="M50 17 C 50 13 52 10 55 8" style="stroke:var(--ink)" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+    <path d="M53 13 C 57 6 66 6 68 9 C 64 14 58 15 53 13 Z" style="fill:var(--p2)"/>
+    <rect x="13" y="41" width="74" height="7" rx="3.5" style="fill:var(--ink)"/>
+    <rect x="45" y="47" width="10" height="5" style="fill:var(--ink)"/>
+    <rect x="17" y="51" width="66" height="38" rx="13" style="fill:var(--p2)"/>
+    <circle cx="50" cy="70" r="13" style="fill:var(--bg)"/>
+    <path d="M41.5 79.5 A 12 12 0 1 1 58.5 79.5" style="stroke:var(--ink)" stroke-width="2" fill="none" opacity=".25"/>
+    <path d="M41.5 79.5 A 12 12 0 0 1 50 58" style="stroke:var(--p1)" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M50 70 L 50 61" style="stroke:var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="50" cy="70" r="2.6" style="fill:var(--ink)"/>
+  </symbol>
+
+  <!-- 5. Monogramma b -->
+  <symbol id="c5" viewBox="0 0 100 100">
+    <rect x="21" y="14" width="14" height="70" rx="7" style="fill:var(--p2)"/>
+    <circle cx="58" cy="61" r="24" style="fill:var(--p1)"/>
+    <circle cx="58" cy="61" r="10.5" style="fill:var(--bg)"/>
+    <path d="M35 24 C 43 11 58 10 64 14 C 58 25 45 28 35 27 Z" style="fill:var(--p3)"/>
+  </symbol>
+
+  <!-- 6. Ago della bilancia -->
+  <symbol id="c6" viewBox="0 0 100 100">
+    <path d="M17 64 A 33 33 0 0 1 50 31" style="stroke:var(--p2)" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M50 31 A 33 33 0 0 1 83 64" style="stroke:var(--p1)" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M50 66 L 50 30" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M50 30 C 44 22 44 13 50 7 C 56 13 56 22 50 30 Z" style="fill:var(--p3)"/>
+    <circle cx="50" cy="66" r="7" style="fill:var(--ink)"/>
+    <rect x="22" y="80" width="56" height="8" rx="4" style="fill:var(--ink)"/>
+  </symbol>
+
+  <!-- 7. Ramo d'olivo a bilancia -->
+  <symbol id="c7" viewBox="0 0 100 100">
+    <path d="M12 38 C 30 32 70 32 88 38" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <g style="fill:var(--p3)">
+      <ellipse cx="30" cy="28" rx="9" ry="3.6" transform="rotate(-25 30 28)"/>
+      <ellipse cx="42" cy="26" rx="9" ry="3.6" transform="rotate(20 42 26)"/>
+      <ellipse cx="58" cy="26" rx="9" ry="3.6" transform="rotate(-20 58 26)"/>
+      <ellipse cx="70" cy="28" rx="9" ry="3.6" transform="rotate(25 70 28)"/>
+    </g>
+    <path d="M18 37 L18 52 M82 37 L82 52" style="stroke:var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="18" cy="61" rx="8.5" ry="10.5" style="fill:var(--p2)"/>
+    <ellipse cx="82" cy="61" rx="8.5" ry="10.5" style="fill:var(--olivanera)"/>
+    <ellipse cx="15.5" cy="57" rx="2.2" ry="3.2" style="fill:var(--bg)" opacity=".5"/>
+    <ellipse cx="79.5" cy="57" rx="2.2" ry="3.2" style="fill:var(--bg)" opacity=".35"/>
+    <path d="M50 36 L 60 84 L 40 84 Z" style="fill:var(--p1)"/>
+    <rect x="30" y="83" width="40" height="6" rx="3" style="fill:var(--ink)"/>
+  </symbol>
+
+  <!-- 8. Minimal geometrica (bilancia «da droghiere»: piatti sopra il braccio) -->
+  <symbol id="c8" viewBox="0 0 100 100">
+    <path d="M9 22 h32 a16 15 0 0 1 -32 0 z" style="fill:var(--p1)"/>
+    <path d="M59 22 h32 a16 15 0 0 1 -32 0 z" style="fill:var(--p2)"/>
+    <rect x="22" y="36" width="6" height="8" style="fill:var(--ink)"/>
+    <rect x="72" y="36" width="6" height="8" style="fill:var(--ink)"/>
+    <rect x="10" y="43" width="80" height="9" rx="4.5" style="fill:var(--ink)"/>
+    <path d="M50 50 L 64 84 L 36 84 Z" style="fill:var(--ink)"/>
+    <rect x="28" y="82" width="44" height="7" rx="3.5" style="fill:var(--ink)"/>
+  </symbol>
+
+</defs></svg>
+
+<div class="row" id="griglia"></div>
+
+<h3>Monocromatica (icona a tema di Android 13+)</h3>
+<p class="sub">Android può mostrare le icone in un solo colore: l'idea deve reggere anche così.</p>
+<div class="row mono" id="mono"></div>
+
+<h3>Palette alternative (sulle idee 3 e 8)</h3>
+<div class="row" id="palette"></div>
+
+<h3>Il nome</h3>
+<div class="row">
+  <div class="word"><svg class="sym" width="58" height="58"><use href="#c3"/></svg><b>Bilan<span>cino</span></b></div>
+  <div class="word"><svg class="sym" width="58" height="58"><use href="#c8"/></svg><b>bilancino</b></div>
+</div>
+
+<script>
+  const idee = [
+    ['c1','1 — Bilancia classica','Due piatti in equilibrio: il «bilancino» in senso letterale.'],
+    ['c2','2 — Bilancia con mela e foglia','Come la 1, ma racconta il cibo. Più ricca, meno leggibile da piccola.'],
+    ['c3','3 — Mela in equilibrio','Una mela poggiata su un fulcro: cibo + equilibrio in un solo segno.'],
+    ['c4','4 — Bilancia da cucina','La bilancia vera, col quadrante che si riempie come le calorie del giorno.'],
+    ['c5','5 — Monogramma «b»','La pancia della b è un piatto; dal gambo spunta una foglia.'],
+    ['c6','6 — Ago della bilancia','Quadrante a due colori con l\'ago in equilibrio; la punta è una foglia.'],
+    ['c7','7 — Ramo d\'olivo a bilancia','Mediterraneo: il ramo fa da braccio, due olive (verde e nera) da piatti.'],
+    ['c8','8 — Minimal geometrica','La bilancia «da droghiere» ridotta all\'osso: piatti sopra il braccio.'],
+  ];
+  const tile = (id) => `
+    <div class="stage">
+      <div><div class="appicon"><svg class="sym" width="62" height="62"><use href="#${id}"/></svg></div><div class="lbl">84</div></div>
+      <div><div class="s44"><svg class="sym" width="30" height="30"><use href="#${id}"/></svg></div><div class="lbl">44</div></div>
+      <div><div class="s24"><svg class="sym" width="19" height="19"><use href="#${id}"/></svg></div><div class="lbl">24</div></div>
+    </div>`;
+  document.getElementById('griglia').innerHTML = idee.map(([id,t,n]) =>
+    `<div class="card"><h2>${t}</h2><p class="note">${n}</p>${tile(id)}<div class="dark stage">${tile(id).replace('<div class="stage">','<div class="stage" style="padding:0">')}</div></div>`).join('');
+  document.getElementById('mono').innerHTML = idee.map(([id,t]) =>
+    `<div class="card"><h2>${t}</h2>${tile(id)}</div>`).join('');
+  const palette = [
+    ['','Oliva &amp; terracotta',['#C65D3B','#5F7F2F','#8DAA4B','#3A2A1E','#FBF3E6']],
+    ['pomodoro','Pomodoro &amp; basilico',['#D6452F','#2F7D4A','#5BAE6A','#2B2320','#FFF6EF']],
+    ['limone','Limone &amp; mare',['#E9B724','#1F4E79','#7FB2D9','#17324D','#FFFBEA']],
+    ['melanzana','Melanzana &amp; pesca',['#F08A5D','#5B3A6E','#9C7BB3','#2E1F38','#FFF4EC']],
+  ];
+  document.getElementById('palette').innerHTML = palette.map(([cls,nome,sw]) =>
+    `<div class="card ${cls}"><h2>${nome}</h2>
+       <div class="pal">${sw.map(c=>`<span class="sw" style="background:${c}"></span>`).join('')}</div>
+       ${tile('c3')}${tile('c8')}</div>`).join('');
+</script>
+</body>
+</html>

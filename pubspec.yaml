@@ -187,7 +187,8 @@ flutter:
 flutter_launcher_icons:
   android: true
   adaptive_icon_foreground: "assets/icon/ont_logo_square_color_back_1024x1024.png"
-  adaptive_icon_background: "#ffffff"
+  # Fork Bilancino: sfondo crema del logo (era #ffffff).
+  adaptive_icon_background: "#FBF3E6"
   adaptive_icon_monochrome: "assets/icon/ont_logo_square_color_white_1024x1024.png"
   # The logo PNGs are a tight crop; this inset keeps the artwork inside the
   # 66dp safe zone of the adaptive icon (#1151). The tool's default is 16.

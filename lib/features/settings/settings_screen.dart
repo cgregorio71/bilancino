@@ -643,7 +643,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     subtitle: S.of(context).settingsSupportSubtitle,
                     showChevron: true,
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const SupportScreen()),
+                      MaterialPageRoute(
+                        builder: (_) => const SupportScreen(
+                          // Fork Bilancino: donazioni via link esterno.
+                          donationUrl: AppConst.donationUrl,
+                        ),
+                      ),
                     ),
                   ),
                   SettingsTile(
@@ -1522,6 +1527,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         applicationVersion: packageInfo.version,
         applicationLegalese: S.of(context).appLicenseLabel,
         children: [
+          // Fork Bilancino: attribuzione al progetto upstream (GPL-3.0).
+          Padding(
+            padding: const EdgeInsets.only(top: 16.0),
+            child: Text(S.of(context).forkAttributionText),
+          ),
           TextButton(
             onPressed: () {
               _launchSourceCodeUrl(context);

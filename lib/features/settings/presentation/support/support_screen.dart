@@ -26,11 +26,16 @@ class SupportScreen extends StatefulWidget {
   final SharePlus? sharePlus;
   final UrlOpener openUrl;
 
+  /// Fork Bilancino: null = donazioni in-app di upstream (tip jar); una
+  /// stringa = link esterno per le donazioni, nascosto se vuota.
+  final String? donationUrl;
+
   const SupportScreen({
     super.key,
     this.tipJar,
     this.sharePlus,
     this.openUrl = tryLaunchExternalUrl,
+    this.donationUrl,
   });
 
   @override
@@ -232,15 +237,36 @@ class _SupportScreenState extends State<SupportScreen> {
               ),
             ],
           ),
-          const SizedBox(height: Dimens.spacing20),
-          SettingsCategoryHeader(
-            palette: palette,
-            label: l10n.supportGroupMoney,
-          ),
-          SettingsGroup(
-            palette: palette,
-            tiles: [_TipBlock(palette: palette, tipJar: _tipJar)],
-          ),
+          if (widget.donationUrl == null) ...[
+            const SizedBox(height: Dimens.spacing20),
+            SettingsCategoryHeader(
+              palette: palette,
+              label: l10n.supportGroupMoney,
+            ),
+            SettingsGroup(
+              palette: palette,
+              tiles: [_TipBlock(palette: palette, tipJar: _tipJar)],
+            ),
+          ] else if (widget.donationUrl!.isNotEmpty) ...[
+            // Fork Bilancino: donazione tramite link esterno (PayPal).
+            const SizedBox(height: Dimens.spacing20),
+            SettingsCategoryHeader(
+              palette: palette,
+              label: l10n.supportGroupMoney,
+            ),
+            SettingsGroup(
+              palette: palette,
+              tiles: [
+                way(
+                  identifier: 'support-way-donate',
+                  icon: Icons.volunteer_activism_rounded,
+                  title: l10n.forkDonateTitle,
+                  subtitle: l10n.forkDonateSubtitle,
+                  onTap: () => _open(widget.donationUrl!),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );
