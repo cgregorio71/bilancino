@@ -1712,5 +1712,50 @@
         "type": "String"
       }
     }
+  },
+  "forkPasteMealButton": "Paste data from text or a table",
+  "@forkPasteMealButton": {
+    "description": "Fork-only (Bilancino): button on the food form that fills the fields from copied text."
+  },
+  "forkPasteMealHint": "Copy the data from a table or a text, such as “name = Greek yogurt, kcal = 97, carbs = 3.6”, then tap here.",
+  "@forkPasteMealHint": {
+    "description": "Fork-only (Bilancino): hint under the paste button."
+  },
+  "forkPasteMealDialogTitle": "Paste the food data",
+  "@forkPasteMealDialogTitle": {
+    "description": "Fork-only (Bilancino): title of the paste dialog."
+  },
+  "forkPasteMealDialogExample": "One item per line, or all on one line separated by commas:\nname = Greek yogurt, kcal = 97, carbs = 3.6, fat = 5, protein = 9\nA table copied from a spreadsheet (headers in the first row, values in the second) or the nutrition table of a label also works.",
+  "@forkPasteMealDialogExample": {
+    "description": "Fork-only (Bilancino): explanation and example in the paste dialog."
+  },
+  "forkPasteMealDialogField": "Text to paste",
+  "@forkPasteMealDialogField": {
+    "description": "Fork-only (Bilancino): label of the text field in the paste dialog."
+  },
+  "forkPasteMealFill": "Fill in",
+  "@forkPasteMealFill": {
+    "description": "Fork-only (Bilancino): button that fills the form from the pasted text."
+  },
+  "forkPasteMealNothingFound": "No data recognised. Write for example “kcal = 97”, one item per line.",
+  "@forkPasteMealNothingFound": {
+    "description": "Fork-only (Bilancino): error in the paste dialog when nothing is recognised."
+  },
+  "forkPasteMealFilled": "Filled in: {fields}.",
+  "@forkPasteMealFilled": {
+    "description": "Fork-only (Bilancino): confirmation after pasting, with the list of filled fields.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "forkPasteMealSwitchedToAdvanced": "Switched to the advanced form for quantities and micronutrients.",
+  "@forkPasteMealSwitchedToAdvanced": {
+    "description": "Fork-only (Bilancino): added to the confirmation when the form switches to advanced mode."
+  },
+  "forkPasteMealUndo": "Undo",
+  "@forkPasteMealUndo": {
+    "description": "Fork-only (Bilancino): snackbar action that restores the fields as they were before pasting."
   }
 }

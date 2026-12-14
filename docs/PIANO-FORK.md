@@ -200,6 +200,16 @@ Idee emerse dall'analisi:
 - **Home, riquadri dei macro in alto** (14/12/2026): sotto «100/375 g» c'è anche «27% del
   giorno». La quota del giorno va qui; nel riepilogo del pasto va quella del pasto (scelta
   dell'utente).
+- **Incolla dati** (14/12/2026). Nella schermata dell'alimento il pulsante «Incolla dati da
+  testo o tabella» compila i campi da ciò che c'è negli appunti. Se non riconosce niente apre una
+  finestra con un esempio. Formati accettati:
+  - «chiave = valore»;
+  - una tabella con intestazioni e valori (tab, «;», «|» o «,»);
+  - la tabella nutrizionale di un'etichetta.
+
+  Con quantità o micronutrienti passa al modulo avanzato, senza cambiare la preferenza salvata.
+  «Annulla» rimette i campi com'erano. Il codice è in
+  `lib/features/edit_meal/presentation/fork_paste_meal.dart`.
 - Test del fork in `test/fork/`.
 
 ## Rilascio (regola dell'utente, 14/12/2026)

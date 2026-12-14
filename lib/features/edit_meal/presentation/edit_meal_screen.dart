@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:image_picker/image_picker.dart';
@@ -28,6 +29,7 @@ import 'package:opennutritracker/core/utils/navigation_predicates.dart';
 import 'package:opennutritracker/features/add_meal/presentation/log_tray.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/edit_meal/presentation/bloc/edit_meal_bloc.dart';
+import 'package:opennutritracker/features/edit_meal/presentation/fork_paste_meal.dart';
 import 'package:opennutritracker/features/edit_meal/presentation/widgets/default_meal_image.dart';
 import 'package:opennutritracker/features/meal_detail/meal_detail_screen.dart';
 import 'package:opennutritracker/generated/l10n.dart';
@@ -410,6 +412,10 @@ class _EditMealScreenState extends State<EditMealScreen> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 16),
+          // Fork Bilancino: compila il modulo da un testo o una tabella
+          // copiati (fork_paste_meal.dart).
+          PasteMealButton(onPressed: _onPasteMealPressed),
+          const SizedBox(height: 16),
         ],
         TextFormField(
           controller: _nameTextController,
@@ -606,6 +612,132 @@ class _EditMealScreenState extends State<EditMealScreen> {
         ],
       ],
     );
+  }
+
+  // Fork Bilancino: «Incolla dati». Se negli appunti c'è qualcosa di
+  // riconoscibile compila subito i campi; altrimenti apre la finestra dove
+  // incollare o scrivere il testo.
+  Future<void> _onPasteMealPressed() async {
+    String clipText = '';
+    try {
+      clipText = (await Clipboard.getData(Clipboard.kTextPlain))?.text ?? '';
+    } catch (_) {
+      // Appunti non leggibili: si passa alla finestra.
+    }
+    if (!mounted) return;
+    var pasted = parsePastedMeal(clipText);
+    if (pasted.isEmpty) {
+      final fromDialog =
+          await showPasteMealDialog(context, initialText: clipText);
+      if (fromDialog == null || !mounted) return;
+      pasted = fromDialog;
+    }
+    _applyPastedMeal(pasted);
+  }
+
+  void _applyPastedMeal(PastedMeal p) {
+    final s = S.of(context);
+    final usesKj =
+        Provider.of<EnergyUnitProvider>(context, listen: false).usesKilojoules;
+    final controllers = [
+      _nameTextController,
+      _brandsTextController,
+      _barcodeTextController,
+      _kcalTextController,
+      _carbsTextController,
+      _fatTextController,
+      _proteinTextController,
+      _fiberTextController,
+      _saturatedFatTextController,
+      _sugarsTextController,
+      _sodiumTextController,
+      _baseQuantityTextController,
+      _servingQuantityTextController,
+      _mealQuantityTextController,
+    ];
+    final textsBefore = [for (final c in controllers) c.text];
+    final modeBefore = _formMode;
+    final isTotalBefore = _isTotal;
+    final unitBefore = selectedUnit;
+
+    void put(TextEditingController c, double? v) {
+      if (v != null) c.text = formatPastedNumber(v);
+    }
+
+    // Quantità e micronutrienti hanno campi solo nella modalità avanzata: ci
+    // si passa per questa schermata, senza cambiare la preferenza salvata.
+    final switchToAdvanced =
+        p.needsAdvancedForm && _formMode == CustomMealFormMode.simple;
+    // Le quantità incollate sono in g/ml: con le unità imperiali i campi
+    // sono in oz e non si toccano.
+    final useQuantities = !_usesImperialUnits;
+    setState(() {
+      if (switchToAdvanced) _formMode = CustomMealFormMode.advanced;
+      if (p.name != null) _nameTextController.text = p.name!;
+      if (p.brands != null) _brandsTextController.text = p.brands!;
+      if (p.barcode != null) _barcodeTextController.text = p.barcode!;
+      put(_kcalTextController, p.energyFor(usesKj: usesKj));
+      put(_carbsTextController, p.carbs);
+      put(_fatTextController, p.fat);
+      put(_proteinTextController, p.protein);
+      put(_fiberTextController, p.fiber);
+      put(_saturatedFatTextController, p.saturatedFat);
+      put(_sugarsTextController, p.sugars);
+      put(_sodiumTextController, p.sodiumMg);
+      if (useQuantities) {
+        put(_baseQuantityTextController, p.baseQuantity);
+        put(_servingQuantityTextController, p.servingQuantity);
+        put(_mealQuantityTextController, p.packageQuantity);
+        // Valori «per 100 g»: non sono il totale della confezione.
+        if (p.baseQuantity != null) _isTotal = false;
+        if (p.quantityUnit == 'g') selectedUnit = _units[0];
+        if (p.quantityUnit == 'ml') selectedUnit = _units[1];
+      }
+    });
+
+    final labels = <PastedField, String>{
+      PastedField.name: s.mealNameLabel,
+      PastedField.brands: s.mealBrandsLabel,
+      PastedField.barcode: s.customMealBarcodeLabel,
+      PastedField.energy: s.mealEnergyLabel,
+      PastedField.carbs: s.mealCarbsLabel,
+      PastedField.fat: s.mealFatLabel,
+      PastedField.protein: s.mealProteinLabel,
+      PastedField.fiber: s.fiberLabel,
+      PastedField.saturatedFat: s.saturatedFatLabel,
+      PastedField.sugars: s.sugarLabel,
+      PastedField.sodium: s.sodiumLabel,
+      if (useQuantities) PastedField.baseQuantity: s.baseQuantityLabel,
+      if (useQuantities) PastedField.servingQuantity: s.servingSizeLabelMetric,
+      if (useQuantities) PastedField.packageQuantity: s.mealSizeLabel,
+    };
+    final filled = [
+      for (final f in p.fields)
+        if (labels[f] != null) labels[f]!.toLowerCase(),
+    ].join(', ');
+    final message = switchToAdvanced
+        ? '${s.forkPasteMealFilled(filled)} ${s.forkPasteMealSwitchedToAdvanced}'
+        : s.forkPasteMealFilled(filled);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(message),
+        duration: const Duration(seconds: 8),
+        action: SnackBarAction(
+          label: s.forkPasteMealUndo,
+          onPressed: () {
+            if (!mounted) return;
+            setState(() {
+              for (var i = 0; i < controllers.length; i++) {
+                controllers[i].text = textsBefore[i];
+              }
+              _formMode = modeBefore;
+              _isTotal = isTotalBefore;
+              selectedUnit = unitBefore;
+            });
+          },
+        ),
+      ));
   }
 
   Widget _buildMicroField(
