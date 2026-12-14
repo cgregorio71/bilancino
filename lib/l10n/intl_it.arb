@@ -1329,5 +1329,17 @@
   "settingsDefaultToRawFoodUnitsSubtitle": "Quando un cibo ha una porzione, registralo per peso o volume. Puoi comunque scegliere le porzioni dal menù a cascata delle unità.",
   "forkAttributionText": "Bilancino è basato su OpenNutriTracker (© gli autori di OpenNutriTracker), software libero distribuito con licenza GPL-3.0.",
   "forkDonateTitle": "Fai una donazione",
-  "forkDonateSubtitle": "Apre la pagina PayPal nel browser. Grazie!"
+  "forkDonateSubtitle": "Apre la pagina PayPal nel browser. Grazie!",
+  "forkEditMealMacroTooHighLabel": "{macro}: non può superare {quantity} g/ml. Controlla il valore o la quantità a cui si riferisce.",
+  "forkEditMealMacrosTooHighLabel": "Carboidrati, grassi e proteine insieme ({total} g) superano {quantity} g. Controlla i valori o la quantità a cui si riferiscono.",
+  "forkEditMealKcalTooHighLabel": "Il valore di energia sembra troppo alto per {quantity} g/ml. Controllalo.",
+  "forkMealMacrosLine": "Carb {carbs} g · Prot {protein} g · Grassi {fat} g",
+  "forkMealRecapOpenLabel": "Apri il riepilogo del pasto",
+  "forkMealRecapTitle": "Riepilogo: {meal}",
+  "forkMealRecapShareOfDayGoal": "{percent}% dell'obiettivo del giorno ({goal} g)",
+  "forkMealRecapEnergySplitTitle": "Da dove vengono le calorie",
+  "forkMealRecapEnergySplitNote": "Calcolata dai grammi: 4 kcal per grammo di carboidrati e proteine, 9 per grammo di grassi.",
+  "forkMealRecapFoodsTitle": "Cosa hai mangiato",
+  "forkMealMacrosLineWithShare": "Carb {carbs} g ({carbsPct}%) · Prot {protein} g ({proteinPct}%) · Grassi {fat} g ({fatPct}%)",
+  "forkMealRecapGramsWithShare": "{grams} g · {percent}% delle kcal"
 }

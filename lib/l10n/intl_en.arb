@@ -1582,5 +1582,126 @@
   "forkDonateSubtitle": "Opens the PayPal page in your browser. Thank you!",
   "@forkDonateSubtitle": {
     "description": "Fork-only string (Bilancino): subtitle of the donation row."
+  },
+  "forkEditMealMacroTooHighLabel": "{macro} cannot be more than {quantity} g/ml. Check the value, or the amount it refers to.",
+  "@forkEditMealMacroTooHighLabel": {
+    "description": "Fork-only (Bilancino): edit meal check, one macronutrient weighs more than the food it belongs to.",
+    "placeholders": {
+      "macro": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "forkEditMealMacrosTooHighLabel": "Carbs, fat and protein together ({total} g) are more than {quantity} g. Check the values, or the amount they refer to.",
+  "@forkEditMealMacrosTooHighLabel": {
+    "description": "Fork-only (Bilancino): edit meal check, the macronutrients together weigh more than the food.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "forkEditMealKcalTooHighLabel": "The energy value looks too high for {quantity} g/ml. Check it.",
+  "@forkEditMealKcalTooHighLabel": {
+    "description": "Fork-only (Bilancino): edit meal check, kcal above 9 per gram.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "forkMealMacrosLine": "Carbs {carbs} g · Protein {protein} g · Fat {fat} g",
+  "@forkMealMacrosLine": {
+    "description": "Fork-only (Bilancino): macros of a meal or food, in grams.",
+    "placeholders": {
+      "carbs": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      }
+    }
+  },
+  "forkMealRecapOpenLabel": "Open the meal summary",
+  "@forkMealRecapOpenLabel": {
+    "description": "Fork-only (Bilancino): accessibility label of the meal header that opens the summary."
+  },
+  "forkMealRecapTitle": "Summary: {meal}",
+  "@forkMealRecapTitle": {
+    "description": "Fork-only (Bilancino): title of the meal summary sheet; meal is e.g. Lunch.",
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "forkMealRecapShareOfDayGoal": "{percent}% of the day's goal ({goal} g)",
+  "@forkMealRecapShareOfDayGoal": {
+    "description": "Fork-only (Bilancino): share of the daily macro goal covered by this meal.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "forkMealRecapEnergySplitTitle": "Where the calories come from",
+  "@forkMealRecapEnergySplitTitle": {
+    "description": "Fork-only (Bilancino): heading of the energy split bar in the meal summary."
+  },
+  "forkMealRecapEnergySplitNote": "Worked out from the grams: 4 kcal per gram of carbs and protein, 9 per gram of fat.",
+  "@forkMealRecapEnergySplitNote": {
+    "description": "Fork-only (Bilancino): note under the energy split bar."
+  },
+  "forkMealRecapFoodsTitle": "What you ate",
+  "@forkMealRecapFoodsTitle": {
+    "description": "Fork-only (Bilancino): heading of the food list in the meal summary."
+  },
+  "forkMealMacrosLineWithShare": "Carbs {carbs} g ({carbsPct}%) · Protein {protein} g ({proteinPct}%) · Fat {fat} g ({fatPct}%)",
+  "@forkMealMacrosLineWithShare": {
+    "description": "Fork-only (Bilancino): macros of a meal in grams, each with its share of the meal's calories.",
+    "placeholders": {
+      "carbs": {
+        "type": "String"
+      },
+      "carbsPct": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      },
+      "proteinPct": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      },
+      "fatPct": {
+        "type": "String"
+      }
+    }
+  },
+  "forkMealRecapGramsWithShare": "{grams} g · {percent}% of kcal",
+  "@forkMealRecapGramsWithShare": {
+    "description": "Fork-only (Bilancino): grams of one macro in the meal summary, with its share of the meal's calories.",
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
   }
 }

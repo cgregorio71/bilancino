@@ -27,6 +27,7 @@ import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart'
 import 'package:opennutritracker/features/home/presentation/screens/import_meal_scanner_screen.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/shared_meal_import_dialogs.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/shared_meal_importer.dart';
+import 'package:opennutritracker/features/home/presentation/widgets/meal_recap_sheet.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
@@ -51,6 +52,12 @@ class IntakeVerticalList extends StatefulWidget {
   // someone scanning the day can see at a glance whether breakfast (or any
   // other meal) sat inside the share they had planned for it.
   final double? mealKcalTarget;
+
+  /// Fork Bilancino: obiettivi di macro del giorno per il riepilogo del
+  /// pasto. Se mancano si usano quelli del [trackedDayEntity] (Diario).
+  final double? dayCarbsGoal;
+  final double? dayProteinGoal;
+  final double? dayFatGoal;
 
   /// Current sort applied to [intakeList]. When non-null (and
   /// [onSortTypeChanged] is also provided), a small sort menu is rendered in
@@ -79,6 +86,9 @@ class IntakeVerticalList extends StatefulWidget {
     this.onCopyIntakeCallback,
     this.trackedDayEntity,
     this.mealKcalTarget,
+    this.dayCarbsGoal,
+    this.dayProteinGoal,
+    this.dayFatGoal,
     this.sortType,
     this.onSortTypeChanged,
   });
@@ -144,14 +154,21 @@ class _IntakeVerticalListState extends State<IntakeVerticalList> {
               EnergyDisplay.formatValue(context, widget.mealKcalTarget!),
             )
         : EnergyDisplay.formatWithUnit(context, totalKcal);
-    if (widget.showMealMacros && totalKcal > 0) {
-      return '$kcalLine\n'
-          '${totalCarbsGram.toInt()} ${S.of(context).carbsLabelShort}  '
-          '${totalFatsGram.toInt()} ${S.of(context).fatLabelShort}  '
-          '${totalProteinsGram.toInt()} ${S.of(context).proteinLabelShort}';
-    }
+    // Fork Bilancino: i macro non stanno più qui («45 c 12 g 20 p» era
+    // ambiguo e troncato) ma in una riga intera sotto il titolo.
     return kcalLine;
   }
+
+  // Fork Bilancino: apre il riepilogo del pasto.
+  void _openMealRecap(BuildContext context) => showMealRecapSheet(
+    context,
+    title: widget.title,
+    intakes: widget.intakeList,
+    usesImperialUnits: widget.usesImperialUnits,
+    carbsGoal: widget.dayCarbsGoal ?? widget.trackedDayEntity?.carbsGoal,
+    proteinGoal: widget.dayProteinGoal ?? widget.trackedDayEntity?.proteinGoal,
+    fatGoal: widget.dayFatGoal ?? widget.trackedDayEntity?.fatGoal,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -161,7 +178,14 @@ class _IntakeVerticalListState extends State<IntakeVerticalList> {
     final textTheme = Theme.of(context).textTheme;
     return Column(
       children: [
-        Container(
+        // Fork Bilancino: toccando l'intestazione si apre il riepilogo.
+        Semantics(
+          identifier: 'intake-section-recap',
+          button: totalKcal > 0,
+          label: totalKcal > 0 ? S.of(context).forkMealRecapOpenLabel : null,
+          child: InkWell(
+          onTap: totalKcal > 0 ? () => _openMealRecap(context) : null,
+          child: Container(
           padding: const EdgeInsets.fromLTRB(
             Dimens.spacing16,
             Dimens.spacing20,
@@ -322,6 +346,32 @@ class _IntakeVerticalListState extends State<IntakeVerticalList> {
             ],
           ),
         ),
+          ),
+        ),
+        // Fork Bilancino: macro del pasto in chiaro, sotto il titolo
+        // (64 = margine 16 + icona 36 + spazio 12, allineata al titolo).
+        if (widget.showMealMacros && totalKcal > 0)
+          InkWell(
+            onTap: () => _openMealRecap(context),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                64,
+                0,
+                Dimens.spacing16,
+                Dimens.spacing8,
+              ),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  mealMacrosText(context, MealRecap.of(widget.intakeList)),
+                  style: textTheme.labelMedium?.copyWith(
+                    color: palette.textMuted,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ),
         DragTarget<IntakeEntity>(
           onAcceptWithDetails: (intake) {
             _onItemDropped(intake.data);

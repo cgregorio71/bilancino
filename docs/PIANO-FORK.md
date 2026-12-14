@@ -182,6 +182,30 @@ Idee emerse dall'analisi:
   come in FitBook;
 - account e sync: per ora assenti, e upstream è per scelta «solo sul telefono».
 
+## Funzioni e correzioni del fork (oltre al rebrand)
+- **Riepilogo del pasto** (14/12/2026). Toccando il titolo di colazione, pranzo, cena o spuntini,
+  in Home o nel Diario, si apre un pannello con:
+  - kcal, carboidrati, proteine e grassi: grammi, quota delle calorie e quota dell'obiettivo del
+    giorno;
+  - la ripartizione delle calorie;
+  - l'elenco dei cibi.
+
+  Il codice è in `lib/features/home/presentation/widgets/meal_recap_sheet.dart`. La riga dei
+  macro sotto il titolo ora dice «Carb 45 g (55%) · Prot 20 g (20%) · Grassi 12 g (25%)»; prima
+  era «45 c 12 g 20 p», dove «g» stava per grassi.
+- **Modifica pasto, «Quantità totale»** (14/12/2026). I controlli dei valori usano il peso
+  della confezione invece di 100 g, e i messaggi sono tradotti. È un difetto anche di upstream,
+  da segnalare se l'utente lo vuole.
+- Test del fork in `test/fork/`.
+
+## Rilascio (regola dell'utente, 14/12/2026)
+Finito un lavoro, al via dell'utente:
+1. commit sul ramo `bilancino`;
+2. push su GitHub;
+3. caricamento dell'APK nella cartella «Bilancino» di Google Drive con
+   `/home/sas/claudecode/riferimenti-contacalorie/carica_apk_drive.py`, che usa il server MCP
+   google-drive.
+
 ## Decisioni aperte (utente)
 1. ~~Nome dell'app e package id~~: deciso, Bilancino, `com.cdle.bilancino`.
 2. ~~Dove pubblicare il sorgente~~: deciso, fork pubblico github.com/cgregorio71/bilancino.

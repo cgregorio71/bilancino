@@ -186,11 +186,10 @@ void main() {
     ),
   ];
 
+  // Fork Bilancino: i macro stanno in una riga a sé sotto il titolo
+  // (meal_recap_sheet.dart), non più accodati alle kcal.
   String headerWithMacros() =>
-      '200 ${l10nEn.kcalLabel}\n'
-      '20 ${l10nEn.carbsLabelShort}  '
-      '10 ${l10nEn.fatLabelShort}  '
-      '5 ${l10nEn.proteinLabelShort}';
+      l10nEn.forkMealMacrosLineWithShare('20', '42', '5', '11', '10', '47');
 
   String headerKcalOnly() => '200 ${l10nEn.kcalLabel}';
 
@@ -374,6 +373,32 @@ void main() {
       expect(find.text(headerWithMacros()), findsOneWidget);
     },
   );
+
+  // Fork Bilancino: toccando l'intestazione del pasto si apre il riepilogo.
+  testWidgets('tapping the meal header opens the meal summary', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(_wrapWithMaterial(IntakeVerticalList(
+      day: DateTime(2026, 1, 1),
+      title: 'Breakfast',
+      listIcon: Icons.bakery_dining_outlined,
+      addMealType: AddMealType.breakfastType,
+      intakeList: intakes,
+      usesImperialUnits: false,
+      onDeleteIntakeCallback: (_, _) {},
+      dayCarbsGoal: 250,
+    )));
+    await tester.pump();
+
+    await tester.tap(find.text('Breakfast'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10nEn.forkMealRecapTitle('Breakfast')), findsOneWidget);
+    expect(
+      find.text(l10nEn.forkMealRecapShareOfDayGoal('8', '250')),
+      findsOneWidget,
+    );
+  });
 
   testWidgets(
     'shows only kcal when showMealMacros is false',

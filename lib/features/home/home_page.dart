@@ -264,6 +264,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 onItemTappedCallback: onIntakeItemTapped,
                 usesImperialUnits: usesImperialUnits,
                 showMealMacros: showMealMacros,
+                // Fork Bilancino: obiettivi per il riepilogo del pasto.
+                dayCarbsGoal: totalCarbsGoal,
+                dayProteinGoal: totalProteinsGoal,
+                dayFatGoal: totalFatsGoal,
                 mealKcalTarget: breakfastKcalTarget,
               ),
             if (IntakeVerticalList.isShown(
@@ -281,6 +285,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 onItemTappedCallback: onIntakeItemTapped,
                 usesImperialUnits: usesImperialUnits,
                 showMealMacros: showMealMacros,
+                // Fork Bilancino: obiettivi per il riepilogo del pasto.
+                dayCarbsGoal: totalCarbsGoal,
+                dayProteinGoal: totalProteinsGoal,
+                dayFatGoal: totalFatsGoal,
                 mealKcalTarget: lunchKcalTarget,
               ),
             if (IntakeVerticalList.isShown(
@@ -298,6 +306,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 onItemTappedCallback: onIntakeItemTapped,
                 usesImperialUnits: usesImperialUnits,
                 showMealMacros: showMealMacros,
+                // Fork Bilancino: obiettivi per il riepilogo del pasto.
+                dayCarbsGoal: totalCarbsGoal,
+                dayProteinGoal: totalProteinsGoal,
+                dayFatGoal: totalFatsGoal,
                 mealKcalTarget: dinnerKcalTarget,
               ),
             if (IntakeVerticalList.isShown(
@@ -315,6 +327,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 onItemTappedCallback: onIntakeItemTapped,
                 usesImperialUnits: usesImperialUnits,
                 showMealMacros: showMealMacros,
+                // Fork Bilancino: obiettivi per il riepilogo del pasto.
+                dayCarbsGoal: totalCarbsGoal,
+                dayProteinGoal: totalProteinsGoal,
+                dayFatGoal: totalFatsGoal,
                 mealKcalTarget: snackKcalTarget,
               ),
             const SizedBox(height: 48.0),

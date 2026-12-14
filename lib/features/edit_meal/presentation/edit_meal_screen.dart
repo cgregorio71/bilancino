@@ -754,6 +754,20 @@ class _EditMealScreenState extends State<EditMealScreen> {
         // Advanced mode: validate nutritional consistency (#213).
         final baseQty =
             double.tryParse(_baseQuantityTextController.text) ?? 100.0;
+        // Fork Bilancino: con «Quantità totale» i valori digitati si
+        // riferiscono a tutta la confezione, non alla quantità di base, e i
+        // controlli vanno fatti su quella (come la conversione al salvataggio
+        // più sotto). Prima un pasto da 300 g con 110 g di macro veniva
+        // rifiutato perché confrontato con 100 g.
+        final totalModeQty = _isTotal
+            ? double.tryParse(usesImperialUnits
+                    ? _convertToMetric(_mealQuantityTextController.text,
+                        selectedUnit ?? _mealEntity.mealUnit ?? '0')
+                    : _mealQuantityTextController.text) ??
+                0.0
+            : 0.0;
+        final checkQty = totalModeQty > 0 ? totalModeQty : baseQty;
+        final checkQtyLabel = checkQty.toStringAsFixed(0);
         // The energy field is rendered in the user's active unit (#177
         // follow-up). Parse it as that unit and immediately fold it back
         // to kcal — every downstream check, every persisted value, and
@@ -772,15 +786,17 @@ class _EditMealScreenState extends State<EditMealScreen> {
         final enteredFat = double.tryParse(_fatTextController.text);
         final enteredProtein = double.tryParse(_proteinTextController.text);
 
+        // Fork Bilancino: nomi dei macro e messaggi tradotti (erano in inglese).
         for (final entry in {
-          'Carbs': enteredCarbs,
-          'Fat': enteredFat,
-          'Protein': enteredProtein,
+          S.of(context).mealCarbsLabel: enteredCarbs,
+          S.of(context).mealFatLabel: enteredFat,
+          S.of(context).mealProteinLabel: enteredProtein,
         }.entries) {
-          if (entry.value != null && entry.value! > baseQty) {
+          if (entry.value != null && entry.value! > checkQty) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                content: Text(
-                    '${entry.key} cannot exceed base quantity (${baseQty}g/ml)')));
+                content: Text(S
+                    .of(context)
+                    .forkEditMealMacroTooHighLabel(entry.key, checkQtyLabel))));
             return;
           }
         }
@@ -789,18 +805,18 @@ class _EditMealScreenState extends State<EditMealScreen> {
             enteredFat != null &&
             enteredProtein != null) {
           final totalMacros = enteredCarbs + enteredFat + enteredProtein;
-          if (totalMacros > baseQty * 1.05) {
+          if (totalMacros > checkQty * 1.05) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                content: Text(
-                    'Total macros (${totalMacros.toStringAsFixed(1)}g) exceed base quantity (${baseQty.toStringAsFixed(0)}g)')));
+                content: Text(S.of(context).forkEditMealMacrosTooHighLabel(
+                    totalMacros.toStringAsFixed(1), checkQtyLabel))));
             return;
           }
         }
 
-        if (enteredKcal != null && enteredKcal > baseQty * 9) {
+        if (enteredKcal != null && enteredKcal > checkQty * 9) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
               content: Text(
-                  'Kcal value seems too high for ${baseQty.toStringAsFixed(0)}g/ml')));
+                  S.of(context).forkEditMealKcalTooHighLabel(checkQtyLabel))));
           return;
         }
 
