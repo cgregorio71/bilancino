@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opennutritracker/core/domain/entity/intake_entity.dart';
 import 'package:opennutritracker/core/domain/entity/intake_type_entity.dart';
+import 'package:opennutritracker/core/styles/app_palette.dart';
 import 'package:opennutritracker/core/utils/energy_unit_provider.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_nutriments_entity.dart';
+import 'package:opennutritracker/features/home/presentation/widgets/dashboard_widget.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/meal_recap_sheet.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 import 'package:provider/provider.dart';
@@ -132,22 +134,63 @@ void main() {
     );
     // Carboidrati 70 su 250 g = 28%; proteine senza obiettivo: nessuna quota.
     expect(
-      find.text(l10nEn.forkMealRecapShareOfDayGoal('28', '250')),
+      find.text(l10nEn.forkMealRecapShareOfMealGoal('28', '250')),
       findsOneWidget,
     );
     // Grassi 8 g su 70 = 11%. Le quote sono solo due: le proteine non
     // hanno obiettivo.
     expect(
-      find.text(l10nEn.forkMealRecapShareOfDayGoal('11', '70')),
+      find.text(l10nEn.forkMealRecapShareOfMealGoal('11', '70')),
       findsOneWidget,
     );
-    expect(find.textContaining("of the day's goal"), findsNWidgets(2));
+    expect(find.textContaining("of this meal's goal"), findsNWidgets(2));
     expect(find.text(l10nEn.forkMealRecapEnergySplitTitle), findsOneWidget);
+    // La barra della ripartizione si vede davvero (prima era alta 0).
+    final carbsSegment = find.byWidgetPredicate(
+      (w) => w is ColoredBox && w.color == AppPalette.light.carbsColor,
+    );
+    expect(tester.getSize(carbsSegment).height, 12);
     expect(find.text('Pasta'), findsOneWidget);
     expect(find.text('Parmigiano'), findsOneWidget);
     expect(
       find.text(l10nEn.forkMealMacrosLine('0', '6.6', '6')),
       findsOneWidget,
     );
+  });
+
+  testWidgets('i riquadri in alto della Home mostrano la quota del giorno', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ChangeNotifierProvider<EnergyUnitProvider>(
+        create: (_) => EnergyUnitProvider(),
+        child: MaterialApp(
+          localizationsDelegates: const [S.delegate],
+          supportedLocales: S.supportedLocales,
+          home: const Scaffold(
+            body: SingleChildScrollView(
+              child: DashboardWidget(
+                totalKcalSupplied: 1200,
+                totalKcalBurned: 0,
+                totalKcalDaily: 2500,
+                totalKcalLeft: 1300,
+                totalCarbsIntake: 100,
+                totalFatsIntake: 30,
+                totalProteinsIntake: 60,
+                totalCarbsGoal: 375,
+                totalFatsGoal: 69,
+                totalProteinsGoal: 93,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // 100/375 = 27%, 30/69 = 43%, 60/93 = 65%.
+    expect(find.text(l10nEn.forkDashboardShareOfDay('27')), findsOneWidget);
+    expect(find.text(l10nEn.forkDashboardShareOfDay('43')), findsOneWidget);
+    expect(find.text(l10nEn.forkDashboardShareOfDay('65')), findsOneWidget);
   });
 }

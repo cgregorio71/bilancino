@@ -302,6 +302,13 @@ class _MacroTile extends StatelessWidget {
             '${intake.toInt()}/${goal.toInt()} g',
             style: textTheme.bodySmall?.copyWith(color: palette.textStrong, fontWeight: FontWeight.w700),
           ),
+          // Fork Bilancino: quota dell'obiettivo del giorno, in chiaro.
+          if (goal > 0)
+            Text(
+              S.of(context).forkDashboardShareOfDay(
+                  (intake / goal * 100).round().toString()),
+              style: textTheme.bodySmall?.copyWith(color: palette.textMuted),
+            ),
         ],
       ),
     );

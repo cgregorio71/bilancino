@@ -1336,10 +1336,11 @@
   "forkMealMacrosLine": "Carb {carbs} g · Prot {protein} g · Grassi {fat} g",
   "forkMealRecapOpenLabel": "Apri il riepilogo del pasto",
   "forkMealRecapTitle": "Riepilogo: {meal}",
-  "forkMealRecapShareOfDayGoal": "{percent}% dell'obiettivo del giorno ({goal} g)",
   "forkMealRecapEnergySplitTitle": "Da dove vengono le calorie",
   "forkMealRecapEnergySplitNote": "Calcolata dai grammi: 4 kcal per grammo di carboidrati e proteine, 9 per grammo di grassi.",
   "forkMealRecapFoodsTitle": "Cosa hai mangiato",
   "forkMealMacrosLineWithShare": "Carb {carbs} g ({carbsPct}%) · Prot {protein} g ({proteinPct}%) · Grassi {fat} g ({fatPct}%)",
-  "forkMealRecapGramsWithShare": "{grams} g · {percent}% delle kcal"
+  "forkMealRecapGramsWithShare": "{grams} g · {percent}% delle kcal",
+  "forkMealRecapShareOfMealGoal": "{percent}% dell'obiettivo del pasto ({goal} g)",
+  "forkDashboardShareOfDay": "{percent}% del giorno"
 }

@@ -1644,18 +1644,6 @@
       }
     }
   },
-  "forkMealRecapShareOfDayGoal": "{percent}% of the day's goal ({goal} g)",
-  "@forkMealRecapShareOfDayGoal": {
-    "description": "Fork-only (Bilancino): share of the daily macro goal covered by this meal.",
-    "placeholders": {
-      "percent": {
-        "type": "String"
-      },
-      "goal": {
-        "type": "String"
-      }
-    }
-  },
   "forkMealRecapEnergySplitTitle": "Where the calories come from",
   "@forkMealRecapEnergySplitTitle": {
     "description": "Fork-only (Bilancino): heading of the energy split bar in the meal summary."
@@ -1699,6 +1687,27 @@
       "grams": {
         "type": "String"
       },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "forkMealRecapShareOfMealGoal": "{percent}% of this meal's goal ({goal} g)",
+  "@forkMealRecapShareOfMealGoal": {
+    "description": "Fork-only (Bilancino): share of the meal's macro goal (day goal × meal share) covered by what was eaten.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "forkDashboardShareOfDay": "{percent}% of the day",
+  "@forkDashboardShareOfDay": {
+    "description": "Fork-only (Bilancino): home macro tiles: share of the day's goal.",
+    "placeholders": {
       "percent": {
         "type": "String"
       }

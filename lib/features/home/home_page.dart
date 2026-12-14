@@ -269,6 +269,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 dayProteinGoal: totalProteinsGoal,
                 dayFatGoal: totalFatsGoal,
                 mealKcalTarget: breakfastKcalTarget,
+                // Fork Bilancino: quota del pasto per il riepilogo.
+                mealSharePct: breakfastSharePct,
               ),
             if (IntakeVerticalList.isShown(
               sharePct: lunchSharePct,
@@ -290,6 +292,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 dayProteinGoal: totalProteinsGoal,
                 dayFatGoal: totalFatsGoal,
                 mealKcalTarget: lunchKcalTarget,
+                // Fork Bilancino: quota del pasto per il riepilogo.
+                mealSharePct: lunchSharePct,
               ),
             if (IntakeVerticalList.isShown(
               sharePct: dinnerSharePct,
@@ -311,6 +315,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 dayProteinGoal: totalProteinsGoal,
                 dayFatGoal: totalFatsGoal,
                 mealKcalTarget: dinnerKcalTarget,
+                // Fork Bilancino: quota del pasto per il riepilogo.
+                mealSharePct: dinnerSharePct,
               ),
             if (IntakeVerticalList.isShown(
               sharePct: snackSharePct,
@@ -332,6 +338,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 dayProteinGoal: totalProteinsGoal,
                 dayFatGoal: totalFatsGoal,
                 mealKcalTarget: snackKcalTarget,
+                // Fork Bilancino: quota del pasto per il riepilogo.
+                mealSharePct: snackSharePct,
               ),
             const SizedBox(height: 48.0),
           ],

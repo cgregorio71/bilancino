@@ -185,8 +185,9 @@ Idee emerse dall'analisi:
 ## Funzioni e correzioni del fork (oltre al rebrand)
 - **Riepilogo del pasto** (14/12/2026). Toccando il titolo di colazione, pranzo, cena o spuntini,
   in Home o nel Diario, si apre un pannello con:
-  - kcal, carboidrati, proteine e grassi: grammi, quota delle calorie e quota dell'obiettivo del
-    giorno;
+  - kcal, carboidrati, proteine e grassi: grammi, quota delle calorie e quota dell'obiettivo
+    DEL PASTO, cioè obiettivo del giorno × quota del pasto; compare solo con l'obiettivo per
+    pasto attivo;
   - la ripartizione delle calorie;
   - l'elenco dei cibi.
 
@@ -196,6 +197,9 @@ Idee emerse dall'analisi:
 - **Modifica pasto, «Quantità totale»** (14/12/2026). I controlli dei valori usano il peso
   della confezione invece di 100 g, e i messaggi sono tradotti. È un difetto anche di upstream,
   da segnalare se l'utente lo vuole.
+- **Home, riquadri dei macro in alto** (14/12/2026): sotto «100/375 g» c'è anche «27% del
+  giorno». La quota del giorno va qui; nel riepilogo del pasto va quella del pasto (scelta
+  dell'utente).
 - Test del fork in `test/fork/`.
 
 ## Rilascio (regola dell'utente, 14/12/2026)

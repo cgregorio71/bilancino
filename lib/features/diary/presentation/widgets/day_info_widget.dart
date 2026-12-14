@@ -318,6 +318,8 @@ class _DayInfoWidgetState extends State<DayInfoWidget> {
                 showMealMacros: widget.showMealMacros,
                 trackedDayEntity: trackedDay,
                 mealKcalTarget: widget.breakfastKcalTarget,
+                // Fork Bilancino: quota del pasto per il riepilogo.
+                mealSharePct: widget.breakfastSharePct,
                 sortType: _sortByMeal[IntakeTypeEntity.breakfast],
                 onSortTypeChanged: (sort) =>
                     _setSortFor(IntakeTypeEntity.breakfast, sort),
@@ -344,6 +346,8 @@ class _DayInfoWidgetState extends State<DayInfoWidget> {
                         : widget.onCopyIntake,
                 trackedDayEntity: trackedDay,
                 mealKcalTarget: widget.lunchKcalTarget,
+                // Fork Bilancino: quota del pasto per il riepilogo.
+                mealSharePct: widget.lunchSharePct,
                 sortType: _sortByMeal[IntakeTypeEntity.lunch],
                 onSortTypeChanged: (sort) =>
                     _setSortFor(IntakeTypeEntity.lunch, sort),
@@ -369,6 +373,8 @@ class _DayInfoWidgetState extends State<DayInfoWidget> {
                 usesImperialUnits: widget.usesImperialUnits,
                 showMealMacros: widget.showMealMacros,
                 mealKcalTarget: widget.dinnerKcalTarget,
+                // Fork Bilancino: quota del pasto per il riepilogo.
+                mealSharePct: widget.dinnerSharePct,
                 sortType: _sortByMeal[IntakeTypeEntity.dinner],
                 onSortTypeChanged: (sort) =>
                     _setSortFor(IntakeTypeEntity.dinner, sort),
@@ -395,6 +401,8 @@ class _DayInfoWidgetState extends State<DayInfoWidget> {
                         : widget.onCopyIntake,
                 trackedDayEntity: trackedDay,
                 mealKcalTarget: widget.snackKcalTarget,
+                // Fork Bilancino: quota del pasto per il riepilogo.
+                mealSharePct: widget.snackSharePct,
                 sortType: _sortByMeal[IntakeTypeEntity.snack],
                 onSortTypeChanged: (sort) =>
                     _setSortFor(IntakeTypeEntity.snack, sort),

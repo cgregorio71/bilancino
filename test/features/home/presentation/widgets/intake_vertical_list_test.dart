@@ -387,6 +387,8 @@ void main() {
       usesImperialUnits: false,
       onDeleteIntakeCallback: (_, _) {},
       dayCarbsGoal: 250,
+      mealKcalTarget: 600,
+      mealSharePct: 30,
     )));
     await tester.pump();
 
@@ -395,7 +397,8 @@ void main() {
 
     expect(find.text(l10nEn.forkMealRecapTitle('Breakfast')), findsOneWidget);
     expect(
-      find.text(l10nEn.forkMealRecapShareOfDayGoal('8', '250')),
+      // Obiettivo del pasto: 250 g × 30% = 75 g; 20 g sono il 27%.
+      find.text(l10nEn.forkMealRecapShareOfMealGoal('27', '75')),
       findsOneWidget,
     );
   });

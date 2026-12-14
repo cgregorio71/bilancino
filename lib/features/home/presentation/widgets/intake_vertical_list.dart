@@ -59,6 +59,11 @@ class IntakeVerticalList extends StatefulWidget {
   final double? dayProteinGoal;
   final double? dayFatGoal;
 
+  /// Fork Bilancino: quota del pasto sul giorno (es. colazione 30%). Con
+  /// [mealKcalTarget] attivo, l'obiettivo di macro del pasto è quello del
+  /// giorno per questa quota.
+  final int? mealSharePct;
+
   /// Current sort applied to [intakeList]. When non-null (and
   /// [onSortTypeChanged] is also provided), a small sort menu is rendered in
   /// the section header. Callers are responsible for sorting [intakeList]
@@ -89,6 +94,7 @@ class IntakeVerticalList extends StatefulWidget {
     this.dayCarbsGoal,
     this.dayProteinGoal,
     this.dayFatGoal,
+    this.mealSharePct,
     this.sortType,
     this.onSortTypeChanged,
   });
@@ -165,10 +171,25 @@ class _IntakeVerticalListState extends State<IntakeVerticalList> {
     title: widget.title,
     intakes: widget.intakeList,
     usesImperialUnits: widget.usesImperialUnits,
-    carbsGoal: widget.dayCarbsGoal ?? widget.trackedDayEntity?.carbsGoal,
-    proteinGoal: widget.dayProteinGoal ?? widget.trackedDayEntity?.proteinGoal,
-    fatGoal: widget.dayFatGoal ?? widget.trackedDayEntity?.fatGoal,
+    carbsGoal: _mealGoal(
+      widget.dayCarbsGoal ?? widget.trackedDayEntity?.carbsGoal,
+    ),
+    proteinGoal: _mealGoal(
+      widget.dayProteinGoal ?? widget.trackedDayEntity?.proteinGoal,
+    ),
+    fatGoal: _mealGoal(widget.dayFatGoal ?? widget.trackedDayEntity?.fatGoal),
   );
+
+  // Fork Bilancino: obiettivo di un macro per questo pasto = obiettivo del
+  // giorno × quota del pasto. Null se il pasto non ha un obiettivo (la
+  // sezione non mostra «consumate / obiettivo kcal»).
+  double? _mealGoal(double? dayGoal) {
+    final pct = widget.mealSharePct;
+    if (dayGoal == null || pct == null || pct <= 0 || !_hasMealKcalTarget) {
+      return null;
+    }
+    return dayGoal * pct / 100;
+  }
 
   @override
   Widget build(BuildContext context) {

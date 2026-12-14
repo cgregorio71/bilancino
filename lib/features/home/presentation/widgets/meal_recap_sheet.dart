@@ -2,7 +2,9 @@
 //
 // Si apre toccando l'intestazione del pasto in Home e nel Diario
 // (intake_vertical_list.dart): kcal, carboidrati, proteine e grassi con la
-// quota dell'obiettivo del giorno, la ripartizione delle calorie e i cibi.
+// quota delle kcal del pasto e la quota dell'obiettivo DEL PASTO (quella del
+// giorno sta nei riquadri in alto della Home), la ripartizione delle calorie
+// e i cibi.
 // File solo del fork, per tenere piccole le modifiche ai file di upstream.
 
 import 'package:flutter/material.dart';
@@ -54,7 +56,7 @@ class MealRecap {
     );
   }
 
-  /// Percentuale dell'obiettivo del giorno, o null se l'obiettivo non c'è.
+  /// Percentuale di un obiettivo, o null se l'obiettivo non c'è.
   static int? shareOfGoal(double grams, double? goal) =>
       goal == null || goal <= 0 ? null : (grams / goal * 100).round();
 }
@@ -86,7 +88,8 @@ String mealMacrosText(BuildContext context, MealRecap recap) {
   );
 }
 
-/// Apre il riepilogo del pasto [title] con i cibi [intakes].
+/// Apre il riepilogo del pasto [title] con i cibi [intakes]. Gli obiettivi
+/// sono quelli DEL PASTO (quota del pasto × obiettivo del giorno).
 Future<void> showMealRecapSheet(
   BuildContext context, {
   required String title,
@@ -203,7 +206,10 @@ class MealRecapView extends StatelessWidget {
             borderRadius: BorderRadius.circular(Dimens.radiusM),
             child: SizedBox(
               height: 12,
+              // stretch: senza, le ColoredBox vuote sono alte 0 e la barra
+              // non si vede.
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (split.carbs > 0)
                     Expanded(
@@ -371,7 +377,7 @@ class _MacroRow extends StatelessWidget {
             ),
             const SizedBox(height: Dimens.spacing4),
             Text(
-              s.forkMealRecapShareOfDayGoal(
+              s.forkMealRecapShareOfMealGoal(
                 share.toString(),
                 formatGrams(context, goal!),
               ),
