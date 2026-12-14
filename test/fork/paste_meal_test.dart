@@ -1,6 +1,7 @@
 // Fork Bilancino: «Incolla dati» nella schermata dell'alimento
 // (lib/features/edit_meal/presentation/fork_paste_meal.dart).
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -45,6 +46,8 @@ di cui zuccheri\t3,6 g
 Fibre\t0 g
 Proteine\t9 g
 Sale\t0,1 g
+Calcio\t120 mg\t15%
+Vitamina D\t2,5 µg\t50%
 ''';
 
 void main() {
@@ -107,9 +110,31 @@ void main() {
       expect(p.protein, 9);
       // 0,1 g di sale = 40 mg di sodio.
       expect(p.sodiumMg, closeTo(40, 0.001));
+      expect(p.calciumMg, 120);
+      expect(p.vitaminDUg, 2.5);
       expect(p.baseQuantity, 100);
       expect(p.quantityUnit, 'g');
       expect(p.needsAdvancedForm, isTrue);
+    });
+
+    test('minerali e vitamine, con le unità convertite', () {
+      final p = parsePastedMeal(
+        'Ferro\t1,4 mg\n'
+        'Potassio 0,35 g\n'
+        'Magnesio: 30 mg\n'
+        'Vitamina B12\t0,5 mcg\n',
+      );
+      expect(p.ironMg, 1.4);
+      expect(p.potassiumMg, closeTo(350, 0.001));
+      expect(p.magnesiumMg, 30);
+      expect(p.vitaminB12Ug, 0.5);
+      expect(p.needsAdvancedForm, isTrue);
+      // 200 UI di vitamina D = 5 µg; senza unità vale quella del campo.
+      expect(parsePastedMeal('vitamina D3 = 200 UI').vitaminDUg, 5);
+      expect(parsePastedMeal('calcio = 250').calciumMg, 250);
+      expect(parsePastedMeal('vitamina b12 (mg) = 0,001').vitaminB12Ug, 1);
+      // Solo la percentuale dei valori di riferimento: niente quantità.
+      expect(parsePastedMeal('calcio = 15%').calciumMg, isNull);
     });
 
     test('etichetta a più colonne: vale la colonna «per 100 g»', () {
@@ -150,6 +175,25 @@ void main() {
       expect(p.servingQuantity, 125);
       expect(p.quantityUnit, 'g');
     });
+
+    test(
+      'il modello in docs/esempio-incolla-dati.txt compila tutti i campi',
+      () {
+        final p = parsePastedMeal(
+          File('docs/esempio-incolla-dati.txt').readAsStringSync(),
+        );
+        expect(p.fields, PastedField.values.toSet());
+        expect(p.name, 'Yogurt greco ai mirtilli');
+        expect(p.barcode, '2000000000008');
+        expect(p.packageQuantity, 500);
+        expect(p.servingQuantity, 150);
+        expect(p.baseQuantity, 100);
+        expect(p.kcal, 97);
+        expect(p.sodiumMg, closeTo(40, 0.001));
+        expect(p.calciumMg, 120);
+        expect(p.vitaminB12Ug, 0.5);
+      },
+    );
 
     test('niente di riconoscibile', () {
       expect(parsePastedMeal('').isEmpty, isTrue);
@@ -310,6 +354,8 @@ void main() {
       expect(text(tester, l10nEn.baseQuantityLabel), '100');
       expect(text(tester, l10nEn.mealEnergyLabel), '97');
       expect(text(tester, l10nEn.sodiumLabel), '40');
+      expect(text(tester, l10nEn.calciumLabel), '120');
+      expect(text(tester, l10nEn.vitaminDLabel), '2.5');
       expect(
         find.textContaining(l10nEn.forkPasteMealSwitchedToAdvanced),
         findsOneWidget,

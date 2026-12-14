@@ -31,6 +31,12 @@ enum PastedField {
   saturatedFat,
   sugars,
   sodium,
+  calcium,
+  iron,
+  potassium,
+  magnesium,
+  vitaminD,
+  vitaminB12,
   baseQuantity,
   servingQuantity,
   packageQuantity,
@@ -50,6 +56,12 @@ class PastedMeal {
   double? saturatedFat;
   double? sugars;
   double? sodiumMg;
+  double? calciumMg;
+  double? ironMg;
+  double? potassiumMg;
+  double? magnesiumMg;
+  double? vitaminDUg;
+  double? vitaminB12Ug;
 
   /// «Valori nutrizionali per»: la quantità a cui si riferiscono i valori.
   double? baseQuantity;
@@ -71,6 +83,12 @@ class PastedMeal {
     if (saturatedFat != null) PastedField.saturatedFat,
     if (sugars != null) PastedField.sugars,
     if (sodiumMg != null) PastedField.sodium,
+    if (calciumMg != null) PastedField.calcium,
+    if (ironMg != null) PastedField.iron,
+    if (potassiumMg != null) PastedField.potassium,
+    if (magnesiumMg != null) PastedField.magnesium,
+    if (vitaminDUg != null) PastedField.vitaminD,
+    if (vitaminB12Ug != null) PastedField.vitaminB12,
     if (baseQuantity != null) PastedField.baseQuantity,
     if (servingQuantity != null) PastedField.servingQuantity,
     if (packageQuantity != null) PastedField.packageQuantity,
@@ -86,7 +104,13 @@ class PastedMeal {
       fiber != null ||
       saturatedFat != null ||
       sugars != null ||
-      sodiumMg != null;
+      sodiumMg != null ||
+      calciumMg != null ||
+      ironMg != null ||
+      potassiumMg != null ||
+      magnesiumMg != null ||
+      vitaminDUg != null ||
+      vitaminB12Ug != null;
 
   /// L'energia nell'unità del campo: kcal, o kJ se l'utente usa i kJ.
   double? energyFor({required bool usesKj}) {
@@ -112,6 +136,12 @@ enum _Key {
   sugars,
   salt,
   sodium,
+  calcium,
+  iron,
+  potassium,
+  magnesium,
+  vitaminD,
+  vitaminB12,
   base,
   serving,
   package,
@@ -125,6 +155,20 @@ final _keyRules = <(RegExp, _Key)>[
   (RegExp(r'^(fibr|fiber)'), _Key.fiber),
   (RegExp(r'^(sale|salt)\b'), _Key.salt),
   (RegExp(r'^(sodio|sodium)\b'), _Key.sodium),
+  (RegExp(r'^(calcio|calcium)\b'), _Key.calcium),
+  (RegExp(r'^(ferro|iron)\b'), _Key.iron),
+  (RegExp(r'^(potassio|potassium)\b'), _Key.potassium),
+  (RegExp(r'^(magnesio|magnesium)\b'), _Key.magnesium),
+  (
+    RegExp(
+      r'^(vitamina|vitamin|vit) ?d\d?\b|^(colecalciferolo|cholecalciferol)',
+    ),
+    _Key.vitaminD,
+  ),
+  (
+    RegExp(r'^(vitamina|vitamin|vit) ?b ?12\b|^(cobalamina|cobalamin)'),
+    _Key.vitaminB12,
+  ),
   (
     RegExp(r'^(nome|alimento|prodotto|cibo|descrizione|name|food|product)\b'),
     _Key.name,
@@ -360,7 +404,19 @@ PastedMeal parsePastedMeal(String text) {
         final g = _grams(value, unitHint: keyUnit);
         if (g != null) result.sodiumMg ??= g * 400;
       case _Key.sodium:
-        result.sodiumMg ??= _milligrams(value, unitHint: keyUnit);
+        result.sodiumMg ??= _amount(value, target: 'mg', unitHint: keyUnit);
+      case _Key.calcium:
+        result.calciumMg ??= _amount(value, target: 'mg', unitHint: keyUnit);
+      case _Key.iron:
+        result.ironMg ??= _amount(value, target: 'mg', unitHint: keyUnit);
+      case _Key.potassium:
+        result.potassiumMg ??= _amount(value, target: 'mg', unitHint: keyUnit);
+      case _Key.magnesium:
+        result.magnesiumMg ??= _amount(value, target: 'mg', unitHint: keyUnit);
+      case _Key.vitaminD:
+        result.vitaminDUg ??= _amount(value, target: 'µg', unitHint: keyUnit);
+      case _Key.vitaminB12:
+        result.vitaminB12Ug ??= _amount(value, target: 'µg', unitHint: keyUnit);
       case _Key.base:
       case _Key.serving:
       case _Key.package:
@@ -401,15 +457,46 @@ double? _grams(String value, {String unitHint = ''}) {
   return mg ? n / 1000 : n;
 }
 
-/// Il sodio va nel campo in mg; senza unità il numero è già in mg.
-double? _milligrams(String value, {String unitHint = ''}) {
-  final n = _firstNumber(value);
+const _unitAlternatives = r'(mg|µg|μg|mcg|ug|g|ui|iu)';
+
+/// Quanti mg vale un'unità; «ui» (unità internazionali) vale solo per la
+/// vitamina D: 40 UI = 1 µg.
+double? _unitToMg(String unit) => switch (unit.toLowerCase()) {
+  'g' => 1000,
+  'mg' => 1,
+  'µg' || 'μg' || 'mcg' || 'ug' => 0.001,
+  'ui' || 'iu' => 0.001 / 40,
+  _ => null,
+};
+
+/// Una quantità di sodio, minerali o vitamine nell'unità del campo
+/// ([target]: 'mg' o 'µg'). Senza unità nel valore vale quella scritta
+/// nella chiave («Sodio (g)»), altrimenti quella del campo. Le percentuali
+/// (% NRV delle etichette) non sono quantità e si saltano.
+double? _amount(String value, {required String target, String unitHint = ''}) {
+  double? n;
+  String? unit;
+  final withUnit = RegExp(
+    '$_number\\s*$_unitAlternatives(?![a-z])',
+    caseSensitive: false,
+  ).firstMatch(value);
+  if (withUnit != null) {
+    n = _parseNumber(withUnit.group(1)!);
+    unit = withUnit.group(2);
+  } else {
+    final bare = RegExp('$_number(?![\\d.,]*\\s*%)').firstMatch(value);
+    if (bare == null) return null;
+    n = _parseNumber(bare.group(1)!);
+    unit = RegExp(
+      '(?:^|[\\s(\\[])$_unitAlternatives(?:\$|[\\s)\\]])',
+      caseSensitive: false,
+    ).firstMatch(unitHint)?.group(1);
+  }
   if (n == null) return null;
-  final grams =
-      RegExp(r'\d\s*g\b', caseSensitive: false).hasMatch(value) ||
-      (!RegExp(r'\d\s*mg\b').hasMatch(value) &&
-          RegExp(r'\(\s*g\s*\)|\bg$').hasMatch(unitHint.trim()));
-  return grams ? n * 1000 : n;
+  final factor = _unitToMg(unit ?? target);
+  if (factor == null) return null;
+  final mg = n * factor;
+  return target == 'mg' ? mg : mg * 1000;
 }
 
 /// Un numero per un campo del modulo: al massimo due decimali, col punto,

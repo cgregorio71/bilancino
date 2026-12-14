@@ -651,6 +651,12 @@ class _EditMealScreenState extends State<EditMealScreen> {
       _saturatedFatTextController,
       _sugarsTextController,
       _sodiumTextController,
+      _calciumTextController,
+      _ironTextController,
+      _potassiumTextController,
+      _magnesiumTextController,
+      _vitaminDTextController,
+      _vitaminB12TextController,
       _baseQuantityTextController,
       _servingQuantityTextController,
       _mealQuantityTextController,
@@ -684,6 +690,12 @@ class _EditMealScreenState extends State<EditMealScreen> {
       put(_saturatedFatTextController, p.saturatedFat);
       put(_sugarsTextController, p.sugars);
       put(_sodiumTextController, p.sodiumMg);
+      put(_calciumTextController, p.calciumMg);
+      put(_ironTextController, p.ironMg);
+      put(_potassiumTextController, p.potassiumMg);
+      put(_magnesiumTextController, p.magnesiumMg);
+      put(_vitaminDTextController, p.vitaminDUg);
+      put(_vitaminB12TextController, p.vitaminB12Ug);
       if (useQuantities) {
         put(_baseQuantityTextController, p.baseQuantity);
         put(_servingQuantityTextController, p.servingQuantity);
@@ -707,6 +719,12 @@ class _EditMealScreenState extends State<EditMealScreen> {
       PastedField.saturatedFat: s.saturatedFatLabel,
       PastedField.sugars: s.sugarLabel,
       PastedField.sodium: s.sodiumLabel,
+      PastedField.calcium: s.calciumLabel,
+      PastedField.iron: s.ironLabel,
+      PastedField.potassium: s.potassiumLabel,
+      PastedField.magnesium: s.magnesiumLabel,
+      PastedField.vitaminD: s.vitaminDLabel,
+      PastedField.vitaminB12: s.vitaminB12Label,
       if (useQuantities) PastedField.baseQuantity: s.baseQuantityLabel,
       if (useQuantities) PastedField.servingQuantity: s.servingSizeLabelMetric,
       if (useQuantities) PastedField.packageQuantity: s.mealSizeLabel,

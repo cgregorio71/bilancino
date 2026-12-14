@@ -1346,7 +1346,7 @@
   "forkPasteMealButton": "Incolla dati da testo o tabella",
   "forkPasteMealHint": "Copia i dati da una tabella o da un testo, per esempio «nome = Yogurt greco, kcal = 97, carboidrati = 3,6», poi tocca qui.",
   "forkPasteMealDialogTitle": "Incolla i dati dell'alimento",
-  "forkPasteMealDialogExample": "Una voce per riga, oppure tutte su una riga separate da virgole:\nnome = Yogurt greco, kcal = 97, carboidrati = 3,6, grassi = 5, proteine = 9\nVa bene anche una tabella copiata da un foglio di calcolo (intestazioni nella prima riga, valori nella seconda) o la tabella nutrizionale di un'etichetta.",
+  "forkPasteMealDialogExample": "Una voce per riga, oppure tutte su una riga separate da virgole:\nnome = Yogurt greco, kcal = 97, carboidrati = 3,6, grassi = 5, proteine = 9\nVa bene anche una tabella copiata da un foglio di calcolo (intestazioni nella prima riga, valori nella seconda) o la tabella nutrizionale di un'etichetta.\nRiconosce anche fibre, zuccheri, grassi saturi, sale o sodio, calcio, ferro, potassio, magnesio, vitamina D e B12, con mg, µg o g.",
   "forkPasteMealDialogField": "Testo da incollare",
   "forkPasteMealFill": "Compila",
   "forkPasteMealNothingFound": "Non ho riconosciuto nessun dato. Scrivi per esempio «kcal = 97», una voce per riga.",

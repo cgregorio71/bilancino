@@ -208,8 +208,11 @@ Idee emerse dall'analisi:
   - la tabella nutrizionale di un'etichetta.
 
   Con quantità o micronutrienti passa al modulo avanzato, senza cambiare la preferenza salvata.
-  «Annulla» rimette i campi com'erano. Il codice è in
+  «Annulla» rimette i campi com'erano. Riconosce tutti i micronutrienti del modulo e converte le
+  unità: g, mg, µg/mcg e UI (solo vitamina D); salta le percentuali NRV. Il codice è in
   `lib/features/edit_meal/presentation/fork_paste_meal.dart`.
+  - Modello per l'utente in `docs/esempio-incolla-dati.txt`: tutti i campi, con l'asterisco su
+    quelli obbligatori. Un test controlla che compili tutti i campi.
 - Test del fork in `test/fork/`.
 
 ## Rilascio (regola dell'utente, 14/12/2026)

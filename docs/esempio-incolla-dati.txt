@@ -1,0 +1,21 @@
+Campi con * obbligatori
+nome* = Yogurt greco ai mirtilli
+marca = Esempio
+codice a barre = 2000000000008
+confezione = 500 g
+porzione = 150 g
+valori per = 100 g
+kcal* = 97
+carboidrati* = 3,6
+grassi* = 5
+proteine* = 9
+fibre = 0,5
+grassi saturi = 3,2
+zuccheri = 3,6
+sale = 0,1
+calcio = 120 mg
+ferro = 0,1 mg
+potassio = 150 mg
+magnesio = 11 mg
+vitamina D = 0,1 µg
+vitamina B12 = 0,5 µg

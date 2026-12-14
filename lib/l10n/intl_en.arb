@@ -1725,7 +1725,7 @@
   "@forkPasteMealDialogTitle": {
     "description": "Fork-only (Bilancino): title of the paste dialog."
   },
-  "forkPasteMealDialogExample": "One item per line, or all on one line separated by commas:\nname = Greek yogurt, kcal = 97, carbs = 3.6, fat = 5, protein = 9\nA table copied from a spreadsheet (headers in the first row, values in the second) or the nutrition table of a label also works.",
+  "forkPasteMealDialogExample": "One item per line, or all on one line separated by commas:\nname = Greek yogurt, kcal = 97, carbs = 3.6, fat = 5, protein = 9\nA table copied from a spreadsheet (headers in the first row, values in the second) or the nutrition table of a label also works.\nIt also recognises fibre, sugars, saturated fat, salt or sodium, calcium, iron, potassium, magnesium, vitamin D and B12, in mg, µg or g.",
   "@forkPasteMealDialogExample": {
     "description": "Fork-only (Bilancino): explanation and example in the paste dialog."
   },
