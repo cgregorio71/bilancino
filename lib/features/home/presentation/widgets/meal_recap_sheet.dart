@@ -68,23 +68,36 @@ String formatGrams(BuildContext context, double grams) =>
       Localizations.localeOf(context).toString(),
     )..maximumFractionDigits = grams.abs() < 10 ? 1 : 0).format(grams);
 
-/// La riga dei macro di un pasto, con la quota delle calorie accanto ai
-/// grammi quando il pasto ha macronutrienti registrati:
-/// «Carb 45 g (55%) · Prot 20 g (20%) · Grassi 12 g (25%)».
-String mealMacrosText(BuildContext context, MealRecap recap) {
+/// La riga dei macro di un pasto. Accanto ai grammi, se il pasto ha i suoi
+/// obiettivi: quanto dell'obiettivo DEL PASTO
+/// (quota del pasto × obiettivo del giorno) è stato mangiato, come
+/// «702 / 801 kcal» accanto al titolo:
+/// «Carb 67 g (60%) · Prot 43 g (119%) · Grassi 28 g (93%)».
+/// Senza obiettivi del pasto, solo i grammi.
+String mealMacrosText(
+  BuildContext context,
+  MealRecap recap, {
+  double? carbsGoal,
+  double? proteinGoal,
+  double? fatGoal,
+}) {
   final s = S.of(context);
   final c = formatGrams(context, recap.carbs);
   final p = formatGrams(context, recap.protein);
   final f = formatGrams(context, recap.fat);
-  final split = recap.energySplit;
-  if (split == null) return s.forkMealMacrosLine(c, p, f);
+  final carbsPct = MealRecap.shareOfGoal(recap.carbs, carbsGoal);
+  final proteinPct = MealRecap.shareOfGoal(recap.protein, proteinGoal);
+  final fatPct = MealRecap.shareOfGoal(recap.fat, fatGoal);
+  if (carbsPct == null || proteinPct == null || fatPct == null) {
+    return s.forkMealMacrosLine(c, p, f);
+  }
   return s.forkMealMacrosLineWithShare(
     c,
-    split.carbs.toString(),
+    carbsPct.toString(),
     p,
-    split.protein.toString(),
+    proteinPct.toString(),
     f,
-    split.fat.toString(),
+    fatPct.toString(),
   );
 }
 

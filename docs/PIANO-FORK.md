@@ -192,8 +192,10 @@ Idee emerse dall'analisi:
   - l'elenco dei cibi.
 
   Il codice è in `lib/features/home/presentation/widgets/meal_recap_sheet.dart`. La riga dei
-  macro sotto il titolo ora dice «Carb 45 g (55%) · Prot 20 g (20%) · Grassi 12 g (25%)»; prima
-  era «45 c 12 g 20 p», dove «g» stava per grassi.
+  macro sotto il titolo ora dice «Carb 67 g (60%) · Prot 43 g (119%) · Grassi 28 g (93%)»; prima
+  era «45 c 12 g 20 p», dove «g» stava per grassi. Le percentuali dicono quanto dell'obiettivo DEL
+  PASTO è stato mangiato, come «702 / 801 kcal» accanto al titolo (scelta dell'utente del
+  15/12/2026). Senza obiettivo per pasto la riga mostra solo i grammi.
 - **Modifica pasto, «Quantità totale»** (14/12/2026). I controlli dei valori usano il peso
   della confezione invece di 100 g, e i messaggi sono tradotti. È un difetto anche di upstream,
   da segnalare se l'utente lo vuole.

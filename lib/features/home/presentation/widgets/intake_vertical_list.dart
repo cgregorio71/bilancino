@@ -171,14 +171,17 @@ class _IntakeVerticalListState extends State<IntakeVerticalList> {
     title: widget.title,
     intakes: widget.intakeList,
     usesImperialUnits: widget.usesImperialUnits,
-    carbsGoal: _mealGoal(
-      widget.dayCarbsGoal ?? widget.trackedDayEntity?.carbsGoal,
-    ),
-    proteinGoal: _mealGoal(
-      widget.dayProteinGoal ?? widget.trackedDayEntity?.proteinGoal,
-    ),
-    fatGoal: _mealGoal(widget.dayFatGoal ?? widget.trackedDayEntity?.fatGoal),
+    carbsGoal: _mealCarbsGoal,
+    proteinGoal: _mealProteinGoal,
+    fatGoal: _mealFatGoal,
   );
+
+  double? get _mealCarbsGoal =>
+      _mealGoal(widget.dayCarbsGoal ?? widget.trackedDayEntity?.carbsGoal);
+  double? get _mealProteinGoal =>
+      _mealGoal(widget.dayProteinGoal ?? widget.trackedDayEntity?.proteinGoal);
+  double? get _mealFatGoal =>
+      _mealGoal(widget.dayFatGoal ?? widget.trackedDayEntity?.fatGoal);
 
   // Fork Bilancino: obiettivo di un macro per questo pasto = obiettivo del
   // giorno × quota del pasto. Null se il pasto non ha un obiettivo (la
@@ -384,7 +387,14 @@ class _IntakeVerticalListState extends State<IntakeVerticalList> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  mealMacrosText(context, MealRecap.of(widget.intakeList)),
+                  mealMacrosText(
+                    context,
+                    MealRecap.of(widget.intakeList),
+                    // Fork Bilancino: percentuali sugli obiettivi del pasto.
+                    carbsGoal: _mealCarbsGoal,
+                    proteinGoal: _mealProteinGoal,
+                    fatGoal: _mealFatGoal,
+                  ),
                   style: textTheme.labelMedium?.copyWith(
                     color: palette.textMuted,
                     fontWeight: FontWeight.w600,

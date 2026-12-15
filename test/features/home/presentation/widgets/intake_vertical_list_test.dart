@@ -188,8 +188,8 @@ void main() {
 
   // Fork Bilancino: i macro stanno in una riga a sé sotto il titolo
   // (meal_recap_sheet.dart), non più accodati alle kcal.
-  String headerWithMacros() =>
-      l10nEn.forkMealMacrosLineWithShare('20', '42', '5', '11', '10', '47');
+  // Senza obiettivi del pasto: solo i grammi.
+  String headerWithMacros() => l10nEn.forkMealMacrosLine('20', '5', '10');
 
   String headerKcalOnly() => '200 ${l10nEn.kcalLabel}';
 
@@ -399,6 +399,38 @@ void main() {
     expect(
       // Obiettivo del pasto: 250 g × 30% = 75 g; 20 g sono il 27%.
       find.text(l10nEn.forkMealRecapShareOfMealGoal('27', '75')),
+      findsOneWidget,
+    );
+  });
+
+  // Fork Bilancino: con gli obiettivi del pasto la riga dei macro dice
+  // quanto dell'obiettivo DEL PASTO è stato mangiato.
+  testWidgets('macro line shows the share of the meal goals', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(_wrapWithMaterial(IntakeVerticalList(
+      day: DateTime(2026, 1, 1),
+      title: 'Lunch',
+      listIcon: Icons.lunch_dining_outlined,
+      addMealType: AddMealType.lunchType,
+      intakeList: intakes,
+      usesImperialUnits: false,
+      onDeleteIntakeCallback: (_, _) {},
+      showMealMacros: true,
+      dayCarbsGoal: 250,
+      dayProteinGoal: 100,
+      dayFatGoal: 50,
+      mealKcalTarget: 800,
+      mealSharePct: 40,
+    )));
+    await tester.pump();
+
+    // Obiettivi del pranzo: 100 g carb, 40 g prot, 20 g grassi.
+    // 20 g → 20%, 5 g → 13% (12,5 arrotondato), 10 g → 50%.
+    expect(
+      find.text(
+        l10nEn.forkMealMacrosLineWithShare('20', '20', '5', '13', '10', '50'),
+      ),
       findsOneWidget,
     );
   });
