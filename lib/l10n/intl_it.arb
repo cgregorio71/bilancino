@@ -1352,5 +1352,15 @@
   "forkPasteMealNothingFound": "Non ho riconosciuto nessun dato. Scrivi per esempio «kcal = 97», una voce per riga.",
   "forkPasteMealFilled": "Compilati: {fields}.",
   "forkPasteMealSwitchedToAdvanced": "Passato al modulo avanzato per quantità e micronutrienti.",
-  "forkPasteMealUndo": "Annulla"
+  "forkPasteMealUndo": "Annulla",
+  "forkItemDetailsOfWhich": "di cui {nutrient}",
+  "forkItemDetailsMicronutrients": "Micronutrienti ({count})",
+  "forkItemDetailsSource": "Fonte: {source}",
+  "forkItemDetailsCustomFood": "alimento personalizzato",
+  "forkItemDetailsRecipe": "ricetta",
+  "forkItemDetailsDuration": "Durata",
+  "forkItemDetailsBurned": "Energia bruciata",
+  "forkItemDetailsMet": "Intensità (MET)",
+  "forkItemDetailsDeviceReported": "Indicata dal dispositivo",
+  "forkItemDetailsImported": "Importata dall'app salute."
 }

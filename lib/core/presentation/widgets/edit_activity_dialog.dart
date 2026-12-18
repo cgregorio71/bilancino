@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:opennutritracker/core/domain/entity/user_activity_entity.dart';
+import 'package:opennutritracker/core/presentation/widgets/fork_item_details.dart';
 import 'package:opennutritracker/core/utils/calc/unit_calc.dart';
 import 'package:opennutritracker/core/utils/energy_unit_provider.dart';
 import 'package:opennutritracker/generated/l10n.dart';
@@ -26,6 +27,9 @@ class _EditActivityDialogState extends State<EditActivityDialog> {
     _quantityController = TextEditingController();
   }
 
+  // Fork Bilancino
+  void _onQuantityChanged() => setState(() {});
+
   @override
   void dispose() {
     _quantityController.dispose();
@@ -49,13 +53,25 @@ class _EditActivityDialogState extends State<EditActivityDialog> {
           ? UnitCalc.kcalToKj(storedKcal)
           : storedKcal;
       _quantityController.text = displayValue.toInt().toString();
+      // Fork Bilancino: i dettagli seguono il valore scritto. Il listener
+      // arriva dopo il primo valore, scritto qui durante il build.
+      _quantityController.addListener(_onQuantityChanged);
     }
 
     final suffix = _isCustom
         ? (usesKj ? S.of(context).kjLabel : S.of(context).kcalLabel)
         : S.of(context).minuteShortLabel;
 
+    // Fork Bilancino: il valore del campo in minuti, o in kcal per
+    // un'attività personalizzata (il campo può essere in kJ).
+    final typed = double.tryParse(_quantityController.text);
+    final detailsValue = (typed != null && _isCustom && usesKj)
+        ? UnitCalc.kjToKcal(typed)
+        : typed;
+
     return AlertDialog(
+      // Fork Bilancino: con i dettagli la finestra può superare lo schermo.
+      scrollable: true,
       title: Text(S.of(context).editItemDialogTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -74,6 +90,12 @@ class _EditActivityDialogState extends State<EditActivityDialog> {
                 suffixText: suffix,
               ),
             ),
+          ),
+          // Fork Bilancino: i dettagli dell'attività per questo valore.
+          const SizedBox(height: 16),
+          ActivityDetails(
+            activity: widget.activityEntity,
+            value: detailsValue,
           ),
         ],
       ),

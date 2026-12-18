@@ -1757,5 +1757,60 @@
   "forkPasteMealUndo": "Undo",
   "@forkPasteMealUndo": {
     "description": "Fork-only (Bilancino): snackbar action that restores the fields as they were before pasting."
+  },
+  "forkItemDetailsOfWhich": "of which {nutrient}",
+  "@forkItemDetailsOfWhich": {
+    "description": "Fork-only (Bilancino): sub-row under a macro in the details of a logged food, e.g. 'of which sugars'.",
+    "placeholders": {
+      "nutrient": {
+        "type": "String"
+      }
+    }
+  },
+  "forkItemDetailsMicronutrients": "Micronutrients ({count})",
+  "@forkItemDetailsMicronutrients": {
+    "description": "Fork-only (Bilancino): collapsible section with the micronutrients the logged food has; count is how many.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "forkItemDetailsSource": "Source: {source}",
+  "@forkItemDetailsSource": {
+    "description": "Fork-only (Bilancino): where a logged food comes from (database name, Open Food Facts, own food, recipe).",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "forkItemDetailsCustomFood": "custom food",
+  "@forkItemDetailsCustomFood": {
+    "description": "Fork-only (Bilancino): source of a food the user created."
+  },
+  "forkItemDetailsRecipe": "recipe",
+  "@forkItemDetailsRecipe": {
+    "description": "Fork-only (Bilancino): source of a food that is one of the user's recipes."
+  },
+  "forkItemDetailsDuration": "Duration",
+  "@forkItemDetailsDuration": {
+    "description": "Fork-only (Bilancino): duration row in the details of a logged activity."
+  },
+  "forkItemDetailsBurned": "Energy burned",
+  "@forkItemDetailsBurned": {
+    "description": "Fork-only (Bilancino): energy row in the details of a logged activity."
+  },
+  "forkItemDetailsMet": "Intensity (MET)",
+  "@forkItemDetailsMet": {
+    "description": "Fork-only (Bilancino): MET value row in the details of a logged activity."
+  },
+  "forkItemDetailsDeviceReported": "Reported by the device",
+  "@forkItemDetailsDeviceReported": {
+    "description": "Fork-only (Bilancino): energy the device reported for an imported workout, before the calorie-credit multiplier."
+  },
+  "forkItemDetailsImported": "Imported from the health app.",
+  "@forkItemDetailsImported": {
+    "description": "Fork-only (Bilancino): note under the details of an activity imported from Health Connect / Apple Health."
   }
 }

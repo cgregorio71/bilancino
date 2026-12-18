@@ -1,0 +1,315 @@
+// Fork Bilancino: i dettagli di un alimento o di un'attività già registrati,
+// mostrati nelle finestre «Modifica» che si aprono toccandoli nel Diario e
+// nella Home. I valori seguono la quantità (o la durata) scritta nel campo,
+// così si vede subito cosa cambia prima di premere OK.
+
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:opennutritracker/core/domain/entity/intake_entity.dart';
+import 'package:opennutritracker/core/domain/entity/user_activity_entity.dart';
+import 'package:opennutritracker/core/styles/app_palette.dart';
+import 'package:opennutritracker/core/styles/dimens.dart';
+import 'package:opennutritracker/core/utils/energy_display.dart';
+import 'package:opennutritracker/core/utils/off_const.dart';
+import 'package:opennutritracker/features/add_meal/data/dto/sp/sp_const.dart';
+import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/meal_detail/presentation/widgets/meal_detail_nutriments_table.dart';
+import 'package:opennutritracker/generated/l10n.dart';
+
+/// Quanto di un nutriente c'è in [amount] g/ml, dato il valore per 100:
+/// null se l'alimento non ha il dato (mai uno 0 inventato).
+double? nutrientForAmount(double? per100, double amount) =>
+    per100 == null ? null : per100 * amount / 100;
+
+/// Le kcal di un'attività con la durata [minutes] al posto di quella
+/// registrata. Le kcal crescono con il tempo (MET × peso × ore, e gli
+/// allenamenti importati si ricalcolano in proporzione), quindi basta la
+/// proporzione. Per un'attività personalizzata il campo è già in kcal.
+double activityKcalFor(UserActivityEntity activity, double? value) {
+  final stored = activity.effectiveBurnedKcal;
+  if (value == null || value <= 0) return stored;
+  if (activity.physicalActivityEntity.isCustom) return value;
+  final duration = activity.duration;
+  return duration > 0 ? stored * value / duration : stored;
+}
+
+/// Da dove viene l'alimento: la banca dati (BLS, FDC…), Open Food Facts,
+/// oppure un alimento o una ricetta dell'utente. Null se non si sa.
+String? mealSourceLabel(BuildContext context, MealEntity meal) {
+  final backend = SPConst.foodSourceShortNames[meal.backendSource];
+  if (backend != null) return backend;
+  switch (meal.source) {
+    case MealSourceEntity.off:
+      return OFFConst.offSourceName;
+    case MealSourceEntity.custom:
+      return S.of(context).forkItemDetailsCustomFood;
+    case MealSourceEntity.recipe:
+      return S.of(context).forkItemDetailsRecipe;
+    case MealSourceEntity.fdc:
+    case MealSourceEntity.unknown:
+      return null;
+  }
+}
+
+String _formatAmount(BuildContext context, double value) {
+  final abs = value.abs();
+  return (NumberFormat.decimalPattern(
+    Localizations.localeOf(context).toString(),
+  )..maximumFractionDigits = abs < 1 ? 2 : (abs < 10 ? 1 : 0)).format(value);
+}
+
+String _capitalized(String text) =>
+    text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
+
+/// Dettagli di un alimento registrato, per [amount] g/ml (quella del campo).
+class IntakeDetails extends StatelessWidget {
+  final IntakeEntity intake;
+  final double amount;
+
+  const IntakeDetails({super.key, required this.intake, required this.amount});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final n = intake.meal.nutriments;
+    final palette = _palette(context);
+
+    String grams(double? per100, [String unit = 'g']) {
+      final value = nutrientForAmount(per100, amount);
+      return value == null
+          ? missingNutrientPlaceholder
+          : '${_formatAmount(context, value)} $unit';
+    }
+
+    final energy = nutrientForAmount(n.energyKcal100, amount);
+    final rows = <(String, String)>[
+      (
+        _capitalized(s.energyLabel),
+        energy == null
+            ? missingNutrientPlaceholder
+            : EnergyDisplay.formatWithUnit(context, energy),
+      ),
+      (_capitalized(s.carbohydrateLabel), grams(n.carbohydrates100)),
+      if (n.sugars100 != null)
+        ('   ${s.forkItemDetailsOfWhich(s.sugarLabel)}', grams(n.sugars100)),
+      (_capitalized(s.fatLabel), grams(n.fat100)),
+      if (n.saturatedFat100 != null)
+        (
+          '   ${s.forkItemDetailsOfWhich(s.saturatedFatLabel)}',
+          grams(n.saturatedFat100),
+        ),
+      (_capitalized(s.proteinLabel), grams(n.proteins100)),
+      if (n.fiber100 != null) (_capitalized(s.fiberLabel), grams(n.fiber100)),
+    ];
+
+    // Solo i micronutrienti che l'alimento ha davvero.
+    final micros =
+        <(String, double?, String)>[
+              (s.monounsaturatedFatLabel, n.monounsaturatedFat100, 'g'),
+              (s.polyunsaturatedFatLabel, n.polyunsaturatedFat100, 'g'),
+              (s.transFatLabel, n.transFat100, 'g'),
+              (s.cholesterolLabel, n.cholesterol100, 'mg'),
+              (s.sodiumLabel, n.sodium100, 'mg'),
+              (s.potassiumLabel, n.potassium100, 'mg'),
+              (s.magnesiumLabel, n.magnesium100, 'mg'),
+              (s.calciumLabel, n.calcium100, 'mg'),
+              (s.ironLabel, n.iron100, 'mg'),
+              (s.zincLabel, n.zinc100, 'mg'),
+              (s.phosphorusLabel, n.phosphorus100, 'mg'),
+              (s.vitaminALabel, n.vitaminA100, 'µg'),
+              (s.vitaminCLabel, n.vitaminC100, 'mg'),
+              (s.vitaminDLabel, n.vitaminD100, 'µg'),
+              (s.vitaminB6Label, n.vitaminB6100, 'mg'),
+              (s.vitaminB12Label, n.vitaminB12100, 'µg'),
+              (s.niacinLabel, n.niacin100, 'mg'),
+            ]
+            .where((m) => m.$2 != null)
+            .map((m) => (_capitalized(m.$1), grams(m.$2, m.$3)))
+            .toList();
+
+    final brand = intake.meal.brands?.trim();
+    final source = mealSourceLabel(context, intake.meal);
+
+    return Semantics(
+      identifier: 'fork-intake-details',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _Heading(
+            title: intake.meal.name ?? '?',
+            subtitle: (brand == null || brand.isEmpty) ? null : brand,
+            palette: palette,
+          ),
+          const SizedBox(height: Dimens.spacing4),
+          _DetailsTable(rows: rows, palette: palette),
+          if (micros.isNotEmpty)
+            Theme(
+              data: Theme.of(
+                context,
+              ).copyWith(dividerColor: Colors.transparent),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                childrenPadding: EdgeInsets.zero,
+                title: Text(
+                  s.forkItemDetailsMicronutrients(micros.length),
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                children: [_DetailsTable(rows: micros, palette: palette)],
+              ),
+            ),
+          if (source != null) ...[
+            const SizedBox(height: Dimens.spacing8),
+            Text(
+              s.forkItemDetailsSource(source),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: palette.textMuted),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Dettagli di un'attività registrata; [value] è quanto scritto nel campo
+/// (minuti, o kcal per un'attività personalizzata), null se non è un numero.
+class ActivityDetails extends StatelessWidget {
+  final UserActivityEntity activity;
+  final double? value;
+
+  const ActivityDetails({super.key, required this.activity, this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final palette = _palette(context);
+    final pa = activity.physicalActivityEntity;
+    // Per l'attività personalizzata la «descrizione» è un'istruzione
+    // («Inserisci direttamente le calorie…»), non un dettaglio: non si mostra.
+    final description = pa.isCustom ? '' : pa.getDescription(context).trim();
+    final minutes = pa.isCustom
+        ? null
+        : ((value != null && value! > 0) ? value! : activity.duration);
+    final reported = activity.sourceReportedKcal;
+
+    final rows = <(String, String)>[
+      if (minutes != null)
+        (
+          s.forkItemDetailsDuration,
+          '${_formatAmount(context, minutes)} ${s.minuteShortLabel}',
+        ),
+      (
+        s.forkItemDetailsBurned,
+        EnergyDisplay.formatWithUnit(context, activityKcalFor(activity, value)),
+      ),
+      if (!pa.isCustom && activity.externalId == null && pa.mets > 0)
+        (s.forkItemDetailsMet, _formatAmount(context, pa.mets)),
+      if (activity.externalId != null && reported != null)
+        (
+          s.forkItemDetailsDeviceReported,
+          EnergyDisplay.formatWithUnit(context, reported),
+        ),
+    ];
+
+    return Semantics(
+      identifier: 'fork-activity-details',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _Heading(
+            title: pa.getName(context),
+            subtitle: description.isEmpty ? null : description,
+            palette: palette,
+          ),
+          const SizedBox(height: Dimens.spacing4),
+          _DetailsTable(rows: rows, palette: palette),
+          if (activity.externalId != null) ...[
+            const SizedBox(height: Dimens.spacing8),
+            Text(
+              s.forkItemDetailsImported,
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: palette.textMuted),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+AppPalette _palette(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark
+    ? AppPalette.dark
+    : AppPalette.light;
+
+class _Heading extends StatelessWidget {
+  final String title;
+  final String? subtitle;
+  final AppPalette palette;
+
+  const _Heading({required this.title, this.subtitle, required this.palette});
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: textTheme.titleMedium?.copyWith(
+            color: palette.textStrong,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        if (subtitle != null)
+          Text(
+            subtitle!,
+            style: textTheme.bodySmall?.copyWith(color: palette.textMuted),
+          ),
+      ],
+    );
+  }
+}
+
+class _DetailsTable extends StatelessWidget {
+  final List<(String, String)> rows;
+  final AppPalette palette;
+
+  const _DetailsTable({required this.rows, required this.palette});
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(
+      context,
+    ).textTheme.bodyMedium?.copyWith(color: palette.textStrong);
+    return Table(
+      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+      border: TableBorder(
+        horizontalInside: BorderSide(
+          color: palette.border,
+          width: Dimens.hairline,
+        ),
+      ),
+      children: [
+        for (final (label, value) in rows)
+          TableRow(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: Dimens.spacing8),
+                child: Text(label, style: style),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: Dimens.spacing8),
+                child: Text(value, style: style, textAlign: TextAlign.right),
+              ),
+            ],
+          ),
+      ],
+    );
+  }
+}

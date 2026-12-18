@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:opennutritracker/core/domain/entity/intake_entity.dart';
+import 'package:opennutritracker/core/presentation/widgets/fork_item_details.dart';
 import 'package:opennutritracker/core/utils/calc/unit_calc.dart';
 import 'package:opennutritracker/core/utils/custom_text_input_formatter.dart';
 import 'package:opennutritracker/generated/l10n.dart';
@@ -31,11 +32,34 @@ class _EditDialogState extends State<EditDialog> {
     amountEditingController = TextEditingController(
       text: initialAmount.toStringAsFixed(2),
     );
+    // Fork Bilancino: i dettagli seguono la quantità scritta.
+    amountEditingController.addListener(_onAmountChanged);
+  }
+
+  // Fork Bilancino
+  void _onAmountChanged() => setState(() {});
+
+  // Fork Bilancino: la quantità del campo in g/ml, o quella registrata se
+  // il campo non contiene un numero.
+  double get _detailsAmount {
+    final typed = double.tryParse(
+      amountEditingController.text.replaceAll(',', '.'),
+    );
+    if (typed == null || typed < 0) return widget.intakeEntity.amount;
+    return _convertBackToMetricValue(typed, widget.intakeEntity.meal.mealUnit);
+  }
+
+  @override
+  void dispose() {
+    amountEditingController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      // Fork Bilancino: con i dettagli la finestra può superare lo schermo.
+      scrollable: true,
       title: Text(S.of(context).editItemDialogTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -49,6 +73,9 @@ class _EditDialogState extends State<EditDialog> {
               suffixText: _convertUnit(widget.intakeEntity.meal.mealUnit ?? ''),
             ),
           ),
+          // Fork Bilancino: i dettagli dell'alimento per questa quantità.
+          const SizedBox(height: 16),
+          IntakeDetails(intake: widget.intakeEntity, amount: _detailsAmount),
         ],
       ),
       actions: [

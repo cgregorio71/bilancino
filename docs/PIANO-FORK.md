@@ -215,6 +215,19 @@ Idee emerse dall'analisi:
   `lib/features/edit_meal/presentation/fork_paste_meal.dart`.
   - Modello per l'utente in `docs/esempio-incolla-dati.txt`: tutti i campi, con l'asterisco su
     quelli obbligatori. Un test controlla che compili tutti i campi.
+- **Dettagli di alimenti e attività registrati** (18/12/2026). Toccando un alimento o
+  un'attività nel Diario o nella Home, la finestra «Modifica» mostra anche i dettagli:
+  - alimento: nome e marca; energia, carboidrati (di cui zuccheri), grassi (di cui saturi),
+    proteine e fibre; i micronutrienti che ha, in una sezione da aprire; la fonte (banca dati,
+    Open Food Facts, alimento personalizzato, ricetta);
+  - attività: nome e descrizione, durata, energia bruciata, MET; per gli allenamenti importati
+    le kcal indicate dal dispositivo al posto del MET.
+
+  I valori seguono la quantità o la durata scritta nel campo, prima di premere OK. Un dato che
+  l'alimento non ha resta «—» o non compare: mai uno 0 inventato. Il codice è in
+  `lib/core/presentation/widgets/fork_item_details.dart`. Il test upstream
+  `diary_page_delete_test.dart` (#1360) ora cerca «Toast» solo nella pagina del Diario, perché
+  il nome compare anche nella finestra.
 - Test del fork in `test/fork/`.
 
 ## Rilascio (regola dell'utente, 14/12/2026)

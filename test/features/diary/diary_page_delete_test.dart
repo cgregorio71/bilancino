@@ -358,7 +358,13 @@ void main() {
           DateTime(tomorrow.year, tomorrow.month, tomorrow.day, 0, 30);
       locator<DiaryBloc>().add(const LoadDiaryYearEvent());
       await settle(tester);
-      expect(find.text('Toast'), findsNothing, reason: 'followed today');
+      // Fork Bilancino: la finestra di modifica mostra il nome dell'alimento
+      // (fork_item_details.dart), quindi si guarda solo la lista del Diario.
+      expect(
+        find.descendant(of: find.byType(DiaryPage), matching: find.text('Toast')),
+        findsNothing,
+        reason: 'followed today',
+      );
     }
 
     testWidgets('an edit adjusts the row of the day the entry is on', (
