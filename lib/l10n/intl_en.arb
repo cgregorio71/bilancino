@@ -1812,5 +1812,21 @@
   "forkItemDetailsImported": "Imported from the health app.",
   "@forkItemDetailsImported": {
     "description": "Fork-only (Bilancino): note under the details of an activity imported from Health Connect / Apple Health."
+  },
+  "forkItemDetailsGramsWithShare": "{grams} · {percent}%",
+  "@forkItemDetailsGramsWithShare": {
+    "description": "Fork-only (Bilancino): grams of a macro in the details of a logged food, with its share of the calories, e.g. '27 g · 70%'.",
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "forkItemDetailsShareNote": "The percentages show where the food's calories come from: 4 kcal per gram of carbs and protein, 9 per gram of fat.",
+  "@forkItemDetailsShareNote": {
+    "description": "Fork-only (Bilancino): note under the macro table of a logged food, explaining the percentages."
   }
 }

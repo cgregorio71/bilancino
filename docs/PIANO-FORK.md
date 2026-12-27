@@ -223,6 +223,11 @@ Idee emerse dall'analisi:
   - attività: nome e descrizione, durata, energia bruciata, MET; per gli allenamenti importati
     le kcal indicate dal dispositivo al posto del MET.
 
+  Accanto ai grammi di carboidrati, grassi e proteine c'è la quota delle calorie dell'alimento,
+  «27 g · 70%», con una nota che la spiega (scelta dell'utente, 27/12/2026: non l'obiettivo del
+  pasto né il peso). È lo stesso calcolo del riepilogo del pasto (4/4/9 kcal per grammo), non
+  cambia con la quantità e non compare se manca uno dei tre dati.
+
   I valori seguono la quantità o la durata scritta nel campo, prima di premere OK. Un dato che
   l'alimento non ha resta «—» o non compare: mai uno 0 inventato. Il codice è in
   `lib/core/presentation/widgets/fork_item_details.dart`. Il test upstream

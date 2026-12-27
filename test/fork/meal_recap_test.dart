@@ -90,6 +90,14 @@ void main() {
       expect(split.carbs + split.protein + split.fat, 100);
     });
 
+    test('due quote a metà punto non superano 100 (mai grassi a -1%)', () {
+      // 50,5% e 49,5%: arrotondate entrambe in su farebbero 101.
+      const r = MealRecap(kcal: 800, carbs: 101, protein: 99, fat: 0);
+      final split = r.energySplit!;
+      expect(split.fat, 0);
+      expect(split.carbs + split.protein + split.fat, 100);
+    });
+
     test('senza macro non c\'è ripartizione', () {
       const r = MealRecap(kcal: 0, carbs: 0, protein: 0, fat: 0);
       expect(r.energySplit, isNull);

@@ -7,6 +7,8 @@
 // e i cibi.
 // File solo del fork, per tenere piccole le modifiche ai file di upstream.
 
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:opennutritracker/core/domain/entity/intake_entity.dart';
@@ -47,7 +49,9 @@ class MealRecap {
     final total = c + p + f;
     if (total <= 0) return null;
     final carbsPct = (c / total * 100).round();
-    final proteinPct = (p / total * 100).round();
+    // Mai oltre il resto: 50,5% e 49,5% arrotondate in su farebbero 101 e i
+    // grassi -1.
+    final proteinPct = min((p / total * 100).round(), 100 - carbsPct);
     // I grassi prendono il resto, così la somma fa sempre 100.
     return (
       carbs: carbsPct,

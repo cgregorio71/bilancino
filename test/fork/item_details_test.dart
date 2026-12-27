@@ -18,7 +18,11 @@ import 'package:provider/provider.dart';
 
 import '../helpers/test_l10n.dart';
 
-IntakeEntity yogurt({double grams = 150}) => IntakeEntity(
+IntakeEntity yogurt({
+  double grams = 150,
+  double? fat100 = 5,
+  double? saturatedFat100,
+}) => IntakeEntity(
   id: 'y',
   unit: 'g',
   amount: grams,
@@ -34,13 +38,13 @@ IntakeEntity yogurt({double grams = 150}) => IntakeEntity(
     servingQuantity: null,
     servingUnit: 'g',
     servingSize: '100 g',
-    nutriments: const MealNutrimentsEntity(
+    nutriments: MealNutrimentsEntity(
       energyKcal100: 100,
       carbohydrates100: 4,
-      fat100: 5,
+      fat100: fat100,
       proteins100: 9,
       sugars100: 3,
-      saturatedFat100: null,
+      saturatedFat100: saturatedFat100,
       fiber100: null,
       calcium100: 110,
       vitaminB12100: 0.4,
@@ -124,14 +128,17 @@ void main() {
     // 150 g: 150 kcal, 6 g carboidrati (di cui 4,5 di zuccheri), 13,5 g
     // proteine, 7,5 g grassi.
     expect(find.text('150 kcal'), findsOneWidget);
-    expect(find.text('6 g'), findsOneWidget);
+    // Accanto ai grammi la quota delle calorie: 16 + 45 + 36 = 97 kcal dai
+    // macro di 100 g → 16%, 47% e 37%.
+    expect(find.text('6 g · 16%'), findsOneWidget);
     expect(
-      find.text('   ${l10nEn.forkItemDetailsOfWhich(l10nEn.sugarLabel)}'),
+      find.text(l10nEn.forkItemDetailsOfWhich(l10nEn.sugarLabel)),
       findsOneWidget,
     );
     expect(find.text('4.5 g'), findsOneWidget);
-    expect(find.text('14 g'), findsOneWidget);
-    expect(find.text('7.5 g'), findsOneWidget);
+    expect(find.text('14 g · 37%'), findsOneWidget);
+    expect(find.text('7.5 g · 47%'), findsOneWidget);
+    expect(find.text(l10nEn.forkItemDetailsShareNote), findsOneWidget);
     // Senza dato sui grassi saturi e sulle fibre: nessuna riga inventata.
     expect(find.textContaining(l10nEn.saturatedFatLabel), findsNothing);
     // Micronutrienti: solo i due che l'alimento ha.
@@ -150,8 +157,46 @@ void main() {
     await tester.enterText(find.byType(TextFormField), '200');
     await tester.pump();
     expect(find.text('200 kcal'), findsOneWidget);
-    expect(find.text('8 g'), findsOneWidget); // carboidrati
+    // Carboidrati: cambiano i grammi, non la composizione dell'alimento.
+    expect(find.text('8 g · 16%'), findsOneWidget);
     expect(find.text('6 g'), findsOneWidget); // zuccheri
+  });
+
+  testWidgets('senza il dato di un macro niente percentuali', (tester) async {
+    await pumpDialog(
+      tester,
+      EditDialog(intakeEntity: yogurt(fat100: null), usesImperialUnits: false),
+    );
+
+    // Con i grassi sconosciuti le altre due quote sarebbero gonfiate.
+    expect(find.text('6 g'), findsOneWidget);
+    expect(find.textContaining('%'), findsNothing);
+    expect(find.text(l10nEn.forkItemDetailsShareNote), findsNothing);
+  });
+
+  testWidgets('le righe «di cui» restano rientrate anche se vanno a capo', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(384, 832);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpDialog(
+      tester,
+      EditDialog(
+        intakeEntity: yogurt(saturatedFat100: 3),
+        usesImperialUnits: false,
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    // Il rientro è della cella, non spazi nel testo: vale per ogni riga.
+    final parent = tester.getTopLeft(find.text('Fat')).dx;
+    final child = tester
+        .getTopLeft(
+          find.text(l10nEn.forkItemDetailsOfWhich(l10nEn.saturatedFatLabel)),
+        )
+        .dx;
+    expect(child, greaterThan(parent));
   });
 
   testWidgets('Modifica attività mostra durata, kcal e MET', (tester) async {

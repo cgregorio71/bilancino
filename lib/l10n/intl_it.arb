@@ -1362,5 +1362,7 @@
   "forkItemDetailsBurned": "Energia bruciata",
   "forkItemDetailsMet": "Intensità (MET)",
   "forkItemDetailsDeviceReported": "Indicata dal dispositivo",
-  "forkItemDetailsImported": "Importata dall'app salute."
+  "forkItemDetailsImported": "Importata dall'app salute.",
+  "forkItemDetailsGramsWithShare": "{grams} · {percent}%",
+  "forkItemDetailsShareNote": "Le percentuali dicono da dove vengono le calorie dell'alimento: 4 kcal per grammo di carboidrati e proteine, 9 per grammo di grassi."
 }
